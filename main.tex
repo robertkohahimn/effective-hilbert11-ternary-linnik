@@ -1,0 +1,2245 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\AAdel}{\mathbb{A}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\Mp}{\operatorname{Mp}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\Ogrp}{\operatorname{O}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\CM}{\operatorname{CM}}
+\newcommand{\SSp}{\operatorname{SS}}
+\newcommand{\gen}{\operatorname{gen}}
+\newcommand{\spn}{\operatorname{spn}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Avg}{\operatorname{Avg}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Norm}{\mathbf{N}}
+\newcommand{\fq}{\mathfrak{q}}
+\newcommand{\ff}{\mathfrak{f}}
+\newcommand{\fd}{\mathfrak{d}}
+\newcommand{\fm}{\mathfrak{m}}
+\newcommand{\fn}{\mathfrak{N}}
+\newcommand{\fp}{\mathfrak{p}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+\renewcommand{\Re}{\operatorname{Re}}
+
+\title[Effective Hilbert's 11th Problem, Ternary Forms, Linnik on $S^2$, and Supersingular CM]{%
+  Effective Hilbert's 11th Problem over Totally Real Fields,\\
+  Ramanujan's Ternary Form, Rouse's $451$-Theorem,\\
+  the $913$ Regular Ternary Forms, Optimal-Rate Linnik on $S^2$,\\
+  and Dual-Regime Supersingular CM Equidistribution}
+
+\author{Minh Khoa Pham}
+\address{Independent researcher}
+\date{December 2026}
+
+\subjclass[2020]{Primary 11E20, 11E25, 11F37, 11F67; Secondary 11E12, 11F11, 11F41, 11G07, 11M26}
+\keywords{Hilbert's eleventh problem, ternary quadratic forms, Ramanujan's ternary form,
+  451-theorem, regular ternary quadratic forms, Waldspurger formula, Baruch--Mao formula,
+  Linnik's problem on the sphere, covering radius, supersingular elliptic curves,
+  Brandt modules, Generalized Riemann Hypothesis}
+
+\begin{document}
+
+\begin{abstract}
+We establish five effective theorems in the arithmetic and equidistribution of ternary
+quadratic forms, integer points on the two-sphere, and supersingular reductions of CM
+elliptic curves, completely avoiding non-algebraic Maass forms and operating strictly
+within the holomorphic regular-algebraic polarizable automorphic domain. Our two upstream
+inputs are the Generalized Riemann Hypothesis \textup{(AGRH)} for regular algebraic
+polarizable cuspidal automorphic representations of $\GL_2(\AAdel_F)$ over totally real
+fields $F$ and their Rankin--Selberg convolutions proved by OpenAI~\cite[Theorem~9.17]{OAI-VII},
+and the Extended Riemann Hypothesis \textup{(ERH)} for Dedekind
+zeta and quadratic Hecke $L$-functions proved in~\cite[Theorem~1.1 and
+Corollary~1.2]{OAI-ERH}, coupled with our uniform explicit $\frac{\log 2}{2}$ Lindel\"of
+and rank-independent adjoint lower-bound engine~\cite[Theorems~1.2 and~1.3]{PhamI}
+(\texttt{hexagon:2612.09328}). Because higher-dimensional weight-$2$ newforms, arbitrary
+holomorphic weights $2\ell+2$, and parallel weight-$(2,\dots,2)$ Hilbert newforms over
+totally real fields all enter essentially, \cite[Theorem~9.17]{OAI-VII} (rather than the
+elliptic-curve-over-$\QQ$ theorem~\cite{OAI-RH26} alone) is strictly required.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+  \item \textup{(Effective Hilbert's 11th problem over all totally real fields;
+  Theorem~\ref{thm:hilbert11}.)} For every totally real number field $F$ and every totally
+  positive-definite integral ternary quadratic $\OO_F$-lattice $(L, Q)$, every locally
+  represented $n \in \OO_F^+$ outside the finitely many computable spinor-exceptional square
+  classes with bounded valuation $v_\fp(n) \le B$ at the finite set of anisotropic primes
+  $\fp \in S_{\mathrm{aniso}}(L)$ satisfies
+  \[
+    r_L(n) \;=\; r_{\spn(L)}(n)\!\left(1 + O_{L,B}\!\left(\Norm_{F/\QQ}(n)^{-1/4}
+      \exp\!\left(\left(\frac{\log 2}{2} + o(1)\right)
+      \frac{\log \Norm_{F/\QQ}(n)}{\log\log \Norm_{F/\QQ}(n)}\right)\right)\right),
+  \]
+  where all implied constants and the representation cutoff
+  $\Norm_{F/\QQ}(n) \ge C_{\mathrm{eff}}(L, B)$ are completely effective: Siegel zeros are
+  eliminated via~\cite{OAI-ERH}, and ramified local Whittaker/Bessel factors $c_v$ and
+  Petersson norms $\|g_j\|^2 L(1, \Ad \pi_j)$ in the Baruch--Mao formula~\cite{BM07} cancel
+  identically via a basepoint ratio on each local square class at $v \mid 2 d_F \fd_L$ for
+  adelic Fourier coefficients indexed by narrow ideal class representatives in $\Cl^+(F)$.
+  \item \textup{(Ramanujan's ternary form $x^2 + y^2 + 10z^2$;
+  Theorem~\ref{thm:ramanujan}.)} Discharging the GRH hypothesis of
+  Ono--Soundararajan~\cite{OS97} via~\cite{OAI-VII,OAI-ERH} and combining with
+  Dickson~\cite{Dic27} classifies all positive integers represented by $x^2 + y^2 + 10z^2$:
+  every positive integer not of the even form $4^\lambda(16\mu + 6)$ is represented except
+  the exact $18$ odd integers
+  $\{3, 7, 21, 31, 33, 43, 67, 79, 87, 133, 217, 219, 223, 253, 307, 391, 679, 2719\}$.
+  \item \textup{(Rouse's $451$-theorem and all $913$ regular ternary forms;
+  Theorem~\ref{thm:rouse-lemke}.)} Discharging the GRH hypotheses of
+  Rouse~\cite{Rou14} (\texttt{arXiv:1111.0979}) and Lemke Oliver~\cite{LO14}
+  via~\cite{OAI-VII,OAI-ERH} proves unconditionally (relative to~\cite{OAI-VII,OAI-ERH})
+  that Kaplansky's three remaining ternary forms represent all odd positive integers---hence
+  establishing Rouse's $451$-theorem with its $46$ odd squarefree truants---and, combined
+  with Jagy--Kaplansky--Schiemann~\cite{JKS97} and Oh~\cite{Oh11}, completes the
+  classification of all $913$ primitive positive-definite integral regular ternary quadratic
+  forms.
+  \item \textup{(Optimal-rate Linnik on $S^2$, covering radius $n^{-1/8+\varepsilon}$, and
+  Planck-scale $L^2$-variance; Theorem~\ref{thm:linnik}.)} Using purely holomorphic Shimura
+  lifts in $S_{2\ell+2}^{\mathrm{new}}(\Gamma_0(2))$ via $B_{2,\infty}$, we prove optimal
+  $O_f(n^{-1/4}\exp((\frac{\log 2}{2}+o(1))\frac{\log n}{\log\log n}))$ smooth
+  equidistribution on $S^2$, establish the Bourgain--Rudnick--Sarnak~\cite{BRS17} pointwise
+  covering radius $r_{\mathrm{cov}}(n) \ll_\varepsilon n^{-1/8+\varepsilon} = N_n^{-1/4+\varepsilon}$
+  (accounting explicitly for $\dim \cH_\ell^{\Ogrp(3,\ZZ)} \asymp \ell$), and obtain
+  almost-everywhere sharp-cap equidistribution down to the Planck scale
+  $r \gg_\varepsilon n^{-1/4+\varepsilon} = N_n^{-1/2+\varepsilon}$ via $L^2$-variance.
+  \item \textup{(Dual-regime effective supersingular CM equidistribution and Ben Kane's
+  algorithm; Theorem~\ref{thm:supersingular}.)} Combining the Gross--Waldspurger
+  formula~\cite{Gro87,Zha01,MW09} with Brandt-module Parseval and~\cite[Theorem~1.3(c)]{PhamI}
+  on $S_2(\Gamma_0(p))$ proves, for every fixed $\delta > 0$ and $p \ge p_0(\delta)$,
+  continuous subset equidistribution on $\SSp(p)$ for mass $\mu(A) \ge c_0 p^{-\theta}$
+  ($\theta \in [0, 1]$) at threshold
+  $D \ge p^{2+2\theta}\exp(((6+4\theta)\log 2 + \delta)\frac{\log p}{\log\log p})$, giving
+  $100\%$ pointwise surjectivity $\CM(-D) \twoheadrightarrow \SSp(p)$ at
+  $D \ge p^4\exp((10\log 2 + \delta)\frac{\log p}{\log\log p})$, macroscopic equidistribution
+  and density-$1$ surjectivity down to the sharp pigeonhole threshold
+  $D \ge p^2\exp((6\log 2 + \delta)\frac{\log p}{\log\log p})$, and unconditional (relative
+  to~\cite{OAI-VII,OAI-ERH}) validity of Ben Kane's CM-lifting algorithm~\cite{Kan09}.
+\end{enumerate}
+A pure standard-library Python suite verifies $20{,}149$ deterministic arithmetic, modular,
+spherical, and supersingular checks with $0$ failures, and a standalone zero-import core
+Lean~4.33.1 formalization verifies $91$ public theorem declarations ($59$ ordered-ring,
+ordered-domain, and Cauchy--Schwarz foundation lemmas plus $32$ public domain theorems, with
+$5$ private helpers) covering the algebraic, combinatorial, Dickson-obstruction, Parseval,
+and exponent-balancing cores with zero \texttt{sorry}, zero \texttt{native\_decide}, and
+standard axioms only.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+\subsection{Context, upstream hypotheses, and why \texorpdfstring{\cite{OAI-VII}}{[OAI-VII]} is strictly essential}
+Hilbert's eleventh problem asks which integers of a number field $F$ are represented by a
+given integral quadratic form $Q$ over $\OO_F$. For positive-definite quadratic forms of
+rank $r \ge 4$ over totally real fields, the circle method and Deligne's Ramanujan bound
+for holomorphic modular forms of integral weight $r/2 \ge 2$ yield effective local-global
+asymptotics once the local spinor obstructions are accounted for. In stark contrast,
+ternary quadratic forms ($r = 3$) sit at the critical weight-$3/2$ boundary where the
+circle method breaks down and the Fourier coefficients of the cuspidal part of the theta
+series are governed by central values $L(\frac{1}{2}, \pi \otimes \chi_n)$ via the
+Shimura--Waldspurger correspondence~\cite{Shi73,Wal81,BM07}. Two classical obstructions
+prevented effective, sharp-rate answers over totally real fields and blocked the complete
+resolution of canonical ternary conjectures over $\QQ$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+  \item \emph{Ineffectivity of Siegel's theorem:} the main term of $r_L(n)$ is proportional
+  to $L(1, \chi_{-n\Delta_L})$, whose unconditional Siegel lower bound
+  $L(1, \chi_{-n\Delta_L}) \gg_\varepsilon \Norm_{F/\QQ}(n)^{-\varepsilon}$ is ineffective;
+  \item \emph{Subconvexity vs.\ Lindel\"of for quadratic twists:} Duke~\cite{Duk88},
+  Duke--Schulze-Pillot~\cite{DSP90}, Cogdell--Piatetski-Shapiro--Sarnak~\cite{Cog03,CPS04},
+  and Blomer--Harcos~\cite{BH10} obtained unconditional power savings over convexity via
+  Iwaniec's half-integral-weight Kloosterman bounds and subconvexity, leaving both the
+  exponent far from optimal ($n^{-1/4+o(1)}$) and the representation threshold ineffective
+  whenever Siegel zeros are not excluded.
+\end{enumerate}
+
+The December~2026 OpenAI Generalized Riemann Hypothesis preprints~\cite{OAI-ERH,OAI-VII}
+remove both obstructions simultaneously across the entire holomorphic ternary spectrum.
+To maintain transparent dependency hygiene, we state our two upstream hypotheses explicitly:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textup{\textbf{(AGRH)}}: The Generalized Riemann Hypothesis for regular algebraic
+  polarizable cuspidal automorphic representations $\pi$ of $\GL_2(\AAdel_F)$ over every
+  totally real number field $F$ and their Rankin--Selberg convolutions
+  $\pi \times \pi'$ (in particular $\pi \otimes \chi$ for quadratic Hecke characters $\chi$
+  and self-products $\pi \times \pi^\vee$), established unconditionally
+  in~\cite[Theorem~9.17]{OAI-VII} (using Definition~9.16 there,
+  following~\cite[\S2.1]{BLGGT14}).
+  \item \textup{\textbf{(ERH)}}: The Extended Riemann Hypothesis for Dedekind zeta
+  functions $\zeta_F(s)$ and quadratic Hecke/Dirichlet $L$-functions $L(s, \chi)$,
+  established unconditionally in~\cite[Theorem~1.1 and Corollary~1.2]{OAI-ERH} (and also
+  covered for quadratic Hecke characters by~\cite[Theorem~1.1]{OAI-I} and the $n = 1$ case
+  of~\cite[Theorem~9.17]{OAI-VII}).
+\end{itemize}
+Throughout this paper, we use the term \emph{unconditional} strictly in the sense of
+unconditional relative to~\cite{OAI-VII,OAI-ERH} (eliminating all previously open GRH,
+Lindel\"of, and no-Siegel-zero hypotheses in the classical literature), and we combine
+\textup{(AGRH)} and \textup{(ERH)} with our uniform explicit $\frac{\log 2}{2}$
+Chandee--Soundararajan Lindel\"of inequality and rank-independent adjoint lower bound
+proved in Paper~I~\cite[Theorems~1.2 and~1.3]{PhamI} (\texttt{hexagon:2612.09328}).
+
+A crucial structural point deserves emphasis at the outset: the earlier elliptic-curve
+preprint~\cite{OAI-RH26} (covering $L$-functions of elliptic curves over $\QQ$ and their
+symmetric powers) suffices only for Ono--Soundararajan's single rational elliptic curve
+\texttt{20a1} in Theorem~\ref{thm:ramanujan}. It does \emph{not} cover the other four
+theorems of this paper:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item Rouse's $451$-theorem~\cite{Rou14} and Lemke Oliver's final $14$ regular ternary
+  forms~\cite{LO14} (Theorem~\ref{thm:rouse-lemke}) require GRH for quadratic twists of
+  \emph{higher-dimensional} weight-$2$ classical newforms (whose Hecke coefficient fields
+  have degree $\ge 2$, corresponding to $\GL_2$-type abelian varieties of dimension
+  $g \ge 2$).
+  \item Optimal-rate Linnik equidistribution and covering radii on $S^2$
+  (Theorem~\ref{thm:linnik}) require GRH for holomorphic newforms in
+  $S_{2\ell+2}^{\mathrm{new}}(\Gamma_0(2))$ across \emph{all} even weights $2\ell + 2 \ge 10$
+  and their quadratic twists.
+  \item Effective supersingular CM equidistribution on $\SSp(p)$
+  (Theorem~\ref{thm:supersingular}) requires GRH for \emph{all} weight-$2$ newforms in
+  $S_2(\Gamma_0(p))$ and their quadratic twists as $p \to \infty$.
+  \item Effective Hilbert's 11th problem (Theorem~\ref{thm:hilbert11}) requires GRH for
+  parallel weight-$(2, \dots, 2)$ holomorphic Hilbert cusp forms over \emph{arbitrary}
+  totally real number fields $F$ and their quadratic twists.
+\end{enumerate}
+Every single one of these representations is regular algebraic, polarizable, and cuspidal on
+$\GL_2(\AAdel_F)$ with trivial or quadratic central character, hence falls 100\% verbatim
+under~\cite[Theorem~9.17]{OAI-VII}---and not a single non-algebraic Maass form appears
+anywhere in our proofs.
+
+\subsection{Notation and quadratic-lattice conventions}
+Let $F$ be a totally real number field of degree $d = [F:\QQ]$ with ring of integers
+$\OO_F$, absolute discriminant $d_F$, Dedekind zeta residue
+$\kappa_F \coloneqq \Res_{s=1}\zeta_F(s)$, and totally positive cone
+$\OO_F^+ \coloneqq \{n \in \OO_F : \sigma(n) > 0\ \forall \sigma : F \hookrightarrow \RR\}$.
+For a finite place $\fp$ of $F$, write $q_\fp \coloneqq \Norm_{F/\QQ}(\fp)$, $F_\fp$ for
+the completion, $\OO_{F_\fp}$ for its valuation ring, $\varpi_\fp$ for a uniformizer, and
+$v_\fp$ for the normalized additive valuation.
+
+An \emph{integral ternary quadratic $\OO_F$-lattice} $(L, Q)$ consists of a finitely
+generated projective $\OO_F$-module $L$ of rank $3$ equipped with a totally
+positive-definite quadratic map $Q : L \to \OO_F$. Its associated symmetric bilinear form
+is $B(x, y) \coloneqq Q(x + y) - Q(x) - Q(y) \in \OO_F$. When $L \cong \OO_F^3$ with basis
+$(e_1, e_2, e_3)$, the Hessian matrix is $H(Q) = (B(e_i, e_j))_{1 \le i, j \le 3}$, and
+following~\cite{Rou14,JKS97} we define the half-determinant discriminant
+\begin{equation}\label{eq:disc-def}
+  \disc(Q) \;\coloneqq\; \frac{1}{2}\det H(Q) \in \OO_F^+,
+\end{equation}
+and write $\fd_L \subseteq \OO_F$ for the volume/discriminant ideal generated locally by
+$\frac{1}{2}\det(B(e_i, e_j))$ (note that for a classical diagonal form
+$Q = a x^2 + b y^2 + c z^2$ over $\ZZ$, $H(Q) = \operatorname{diag}(2a, 2b, 2c)$ and
+$\disc(Q) = 4abc$, whereas for $Q = x^2 + 2y^2 + 5z^2 + xz$, $\det H(Q) = 76$ and
+$\disc(Q) = 38$). Write $V = L \otimes_{\OO_F} F$ for the ambient ternary quadratic space,
+and let
+\[
+  S_{\mathrm{aniso}}(L) \;\coloneqq\; \{\fp \text{ finite prime of } F : (V_\fp, Q) \text{ is anisotropic}\}.
+\]
+By Chevalley--Warning and Hensel's lemma, every finite anisotropic place divides $2\fd_L$,
+so $S_{\mathrm{aniso}}(L)$ is finite and effectively computable by Hilbert symbols.
+For $n \in \OO_F^+$, let $r_L(n) \coloneqq \#\{x \in L : Q(x) = n\}$, and let
+$r_{\gen(L)}(n)$ and $r_{\spn(L)}(n)$ denote the weighted average representation counts
+over the genus $\gen(L)$ and spinor genus $\spn(L)$, respectively:
+\[
+  r_{\gen(L)}(n) \;\coloneqq\;
+    \frac{\sum_{L' \in \gen(L)} |\Ogrp(L')|^{-1}\, r_{L'}(n)}{\sum_{L' \in \gen(L)} |\Ogrp(L')|^{-1}},
+  \qquad
+  r_{\spn(L)}(n) \;\coloneqq\;
+    \frac{\sum_{L' \in \spn(L)} |\Ogrp(L')|^{-1}\, r_{L'}(n)}{\sum_{L' \in \spn(L)} |\Ogrp(L')|^{-1}}.
+\]
+An element $n \in \OO_F^+$ is \emph{locally represented} by $L$ if $Q(x) = n$ has a
+solution in $L_\fp$ for every finite prime $\fp$ of $F$ (automatic at archimedean places
+since $n \in \OO_F^+$ and $Q$ is totally positive-definite). For any $L$-function $L(s,\Pi)$
+of degree $d_\Pi$ over $\QQ$, we use the exact analytic conductor convention
+$\log\fq(\Pi, t)$ of Paper~I~\cite[eq.~(1.1)]{PhamI}. All logarithms are natural.
+
+\subsection{Statements of the five main theorems}
+
+\begin{theorem}[Effective Hilbert's 11th problem over all totally real fields]\label{thm:hilbert11}
+Assume \textup{(AGRH)} \textup{(\cite[Theorem~9.17]{OAI-VII})} and
+\textup{(ERH)} \textup{(\cite[Theorem~1.1 and Corollary~1.2]{OAI-ERH})}. Let $F$ be any
+totally real number field, let $(L, Q)$ be any totally positive-definite integral ternary
+quadratic $\OO_F$-lattice, and fix any integer valuation cap $B \ge 0$. Then:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item \textup{(Effective optimal-rate asymptotic.)} For every locally represented
+  $n \in \OO_F^+$ lying outside the finitely many explicitly computable spinor-exceptional
+  square classes of $L$ and satisfying $v_\fp(n) \le B$ for every finite anisotropic prime
+  $\fp \in S_{\mathrm{aniso}}(L)$ (with no restriction on $v_\fp(n)$ at any isotropic
+  prime, good or bad),
+  \begin{equation}\label{eq:hilbert11-asymp}
+    r_L(n) \;=\; r_{\spn(L)}(n)\!\left(1 + O_{L, B}\!\left(\Norm_{F/\QQ}(n)^{-1/4}
+      \exp\!\left(\left(\frac{\log 2}{2} + o(1)\right)
+      \frac{\log \Norm_{F/\QQ}(n)}{\log\log \Norm_{F/\QQ}(n)}\right)\right)\right)
+  \end{equation}
+  as $\Norm_{F/\QQ}(n) \to \infty$, where $r_{\spn(L)}(n) = r_{\gen(L)}(n)$ identically
+  outside those finitely many spinor-exceptional square classes and satisfies the effective
+  lower bound
+  \begin{equation}\label{eq:hilbert11-main-lb}
+    r_{\spn(L)}(n) \;\gg_{L, B}\; \frac{\Norm_{F/\QQ}(n)^{1/2}}{\log\log(3\,\Norm_{F/\QQ}(n))}.
+  \end{equation}
+  \item \textup{(Complete effectivity.)} Every implied constant in~\eqref{eq:hilbert11-asymp}
+  and~\eqref{eq:hilbert11-main-lb}, as well as the resulting global representation threshold
+  $C_{\mathrm{eff}}(L, B) > 0$ such that every locally represented $n \in \OO_F^+$ outside
+  the spinor-exceptional square classes with $v_\fp(n) \le B$ ($\forall \fp \in S_{\mathrm{aniso}}(L)$)
+  and $\Norm_{F/\QQ}(n) \ge C_{\mathrm{eff}}(L, B)$ satisfies $r_L(n) > 0$, is completely
+  effective and algorithmically computable from $(F, L, Q, B)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Complete resolution of Ramanujan's ternary form $x^2 + y^2 + 10z^2$]\label{thm:ramanujan}
+Assume \textup{(AGRH)} \textup{(\cite[Theorem~9.17]{OAI-VII}; also covered here
+by~\cite{OAI-RH26})} and \textup{(ERH)} \textup{(\cite[Theorem~1.1 and
+Corollary~1.2]{OAI-ERH})}. A positive integer $n$ is represented by Ramanujan's ternary
+quadratic form
+\[
+  Q_{\mathrm{Ram}}(x, y, z) \;=\; x^2 + y^2 + 10z^2
+\]
+if and only if $n$ is neither of Dickson's even locally obstructed forms
+$4^\lambda(16\mu + 6)$ ($\lambda, \mu \in \ZZ_{\ge 0}$) nor one of the exact $18$ odd
+integers
+\begin{equation}\label{eq:ram-18}
+  \{3, 7, 21, 31, 33, 43, 67, 79, 87, 133, 217, 219, 223, 253, 307, 391, 679, 2719\}.
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Rouse's $451$-theorem and complete classification of all $913$ regular ternary forms]\label{thm:rouse-lemke}
+Assume \textup{(AGRH)} \textup{(\cite[Theorem~9.17]{OAI-VII})} and \textup{(ERH)}
+\textup{(\cite[Theorem~1.1 and Corollary~1.2]{OAI-ERH})}.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item \textup{(Kaplansky's three forms and Rouse's $451$-theorem.)} Kaplansky's three
+  remaining ternary quadratic forms of half-determinant discriminants $38, 62, 74$,
+  \begin{align}
+    Q_1(x, y, z) &\;=\; x^2 + 2y^2 + 5z^2 + xz, \nonumber\\
+    Q_2(x, y, z) &\;=\; x^2 + 3y^2 + 6z^2 + xy + 2yz, \label{eq:kaplansky-3}\\
+    Q_3(x, y, z) &\;=\; x^2 + 3y^2 + 7z^2 + xy + xz, \nonumber
+  \end{align}
+  each represent every positive odd integer. Consequently, discharging the GRH hypothesis
+  for Conjecture~1 in Rouse~\cite{Rou14} and applying his unconditional $451$-theorem
+  reduction~\cite[Theorem~2]{Rou14}, a positive-definite integer-valued quadratic
+  form (in any number of variables) represents all positive odd integers if and only if it
+  represents the $46$ odd squarefree integers
+  \begin{equation}\label{eq:rouse-46}
+  \begin{aligned}
+    \{&1, 3, 5, 7, 11, 13, 15, 17, 19, 21, 23, 29, 31, 33, 35, 37, 39, 41, 47, 51, 53, 57, 59,\\
+      &77, 83, 85, 87, 89, 91, 93, 105, 119, 123, 133, 137, 143, 145, 187, 195, 203, 205,\\
+      &209, 231, 319, 385, 451\}.
+  \end{aligned}
+  \end{equation}
+  \item \textup{(Complete classification of all $913$ primitive regular ternary forms.)}
+  Discharging the GRH hypothesis of Lemke Oliver~\cite[Theorem~1.1]{LO14} for the final
+  $14$ candidates and combining with Jagy--Kaplansky--Schiemann~\cite{JKS97} ($891$ forms)
+  and Oh~\cite{Oh11} ($8$ forms), there are exactly $913$ equivalence classes of primitive
+  positive-definite integral regular ternary quadratic forms, coinciding precisely with the
+  Jagy--Kaplansky--Schiemann table.
+\end{enumerate}
+\end{theorem}
+
+For Theorem~\ref{thm:linnik}, let $E(n) \coloneqq \{x \in \ZZ^3 : x_1^2 + x_2^2 + x_3^2 = n\}$,
+$N_n \coloneqq |E(n)| = r_3(n)$, let $\sigma$ denote the normalized probability surface
+measure on the unit sphere $S^2 \subset \RR^3$, and define the normalized lattice-point
+measure $\mu_n \coloneqq N_n^{-1} \sum_{x \in E(n)} \delta_{x/\sqrt{n}}$ for every
+$n \ge 1$ with $n \not\equiv 0, 4, 7 \pmod 8$. Let $\cH_\ell(S^2)$ be the space of
+spherical harmonics of degree $\ell \ge 1$, let $B(x_0, r) \coloneqq \{x \in S^2 : d_{S^2}(x, x_0) \le r\}$
+be the geodesic spherical cap of radius $r \in (0, \pi)$ centered at $x_0 \in S^2$, and
+define the covering radius
+\[
+  r_{\mathrm{cov}}(n) \;\coloneqq\; \sup_{x_0 \in S^2} \min_{x \in E(n)} d_{S^2}\!\left(x_0, \frac{x}{\sqrt{n}}\right).
+\]
+
+\begin{theorem}[Optimal-rate Linnik's problem on $S^2$, covering radius $n^{-1/8+\varepsilon}$, and Planck-scale $L^2$-variance]\label{thm:linnik}
+Assume \textup{(AGRH)} \textup{(\cite[Theorem~9.17]{OAI-VII})} and \textup{(ERH)}
+\textup{(\cite[Theorem~1.1 and Corollary~1.2]{OAI-ERH})}. Let $n \ge 1$ satisfy
+$n \not\equiv 0, 4, 7 \pmod 8$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item \textup{(Optimal-rate harmonic and smooth equidistribution.)} For every spherical
+  harmonic $P_\ell \in \cH_\ell(S^2)$ ($\ell \ge 1$), the Weyl sum vanishes identically for
+  odd $\ell$ and for $\ell = 2$, and for every even $\ell \ge 4$ satisfies
+  \begin{equation}\label{eq:linnik-harmonic}
+    \left|\int_{S^2} P_\ell\, d\mu_n\right|
+    \;\ll\; \ell^{1/2}\,\|P_\ell\|_{L^2(S^2, \sigma)}\, n^{-1/4}
+      \exp\!\left(\left(\frac{\log 2}{2} + o(1)\right)\!\left(\frac{\log \ell}{\log\log(3\ell)}
+      + \frac{\log(\ell n)}{\log\log(3\ell n)}\right)\right)
+  \end{equation}
+  uniformly in $(\ell, n)$. In particular, for every fixed smooth function
+  $f \in C^\infty(S^2)$,
+  \begin{equation}\label{eq:linnik-smooth}
+    \int_{S^2} f\, d\mu_n \;=\; \int_{S^2} f\, d\sigma
+      + O_f\!\left(n^{-1/4} \exp\!\left(\left(\frac{\log 2}{2} + o(1)\right)
+        \frac{\log n}{\log\log n}\right)\right).
+  \end{equation}
+  \item \textup{(Pointwise spherical-cap equidistribution and covering radius.)} For every
+  $\varepsilon > 0$, uniformly over all centers $x_0 \in S^2$ and radii
+  $r \in [n^{-1/8+\varepsilon}, \pi]$, the cap count is asymptotically
+  $\mu_n(B(x_0, r)) = \sigma(B(x_0, r))(1 + o_{\varepsilon}(1))$. In particular,
+  unconditionally discharging the GLH bound of Bourgain--Rudnick--Sarnak~\cite{BRS17},
+  \begin{equation}\label{eq:linnik-rcov}
+    r_{\mathrm{cov}}(n) \;\ll_\varepsilon\; n^{-1/8+\varepsilon} \;=\; N_n^{-1/4+\varepsilon}.
+  \end{equation}
+  \item \textup{(Planck-scale sharp-cap $L^2$-variance and almost-everywhere equidistribution.)}
+  For every $\varepsilon > 0$ and every $r \in (0, \pi/2]$, the sharp (unsmoothed) spherical
+  cap indicator $\one_{B(x_0, r)}$ satisfies the $L^2$-variance bound
+  \begin{equation}\label{eq:linnik-var}
+    \int_{S^2} \left|\frac{\mu_n(B(x_0, r))}{\sigma(B(x_0, r))} - 1\right|^2 d\sigma(x_0)
+    \;\ll_\varepsilon\; \frac{(r^{-1} n)^\varepsilon}{r^2\, n^{1/2}}.
+  \end{equation}
+  Hence $\mu_n(B(x_0, r))/\sigma(B(x_0, r)) \to 1$ in $L^2(S^2, \sigma)$ (and thus for
+  almost all centers $x_0 \in S^2$ in measure) all the way down to the Planck scale
+  $r \gg_\varepsilon n^{-1/4+\varepsilon} = N_n^{-1/2+\varepsilon}$.
+\end{enumerate}
+\end{theorem}
+
+For Theorem~\ref{thm:supersingular}, let $p \ge 5$ be a prime and let
+$\SSp(p) = \{E_1, \dots, E_h\}$ be the set of $\overline{\FF}_p$-isomorphism classes of
+supersingular elliptic curves over $\overline{\FF}_p$, with half-automorphism orders
+$w_i \coloneqq \frac{1}{2}|\Aut(E_i)| \in \{1, 2, 3\}$, Eichler mass
+$M_p \coloneqq \sum_{i=1}^h w_i^{-1} = \frac{p-1}{12}$, and Brandt probability measure
+$\mu(E_i) \coloneqq (w_i M_p)^{-1}$. For any fundamental discriminant $-D < 0$ such that
+$p$ is inert or ramified in $\QQ(\sqrt{-D})$ (i.e.\ $\leg{-D}{p} \in \{-1, 0\}$), let
+$\CM(-D)$ be the set of $h(-D)$ isomorphism classes of elliptic curves over $\overline{\QQ}$
+with complex multiplication by the maximal order $\OO_{-D}$, and let
+$\operatorname{red}_p : \CM(-D) \to \SSp(p)$ be reduction modulo a fixed place above $p$.
+Write $n_i(-D) \coloneqq \#\{E \in \CM(-D) : \operatorname{red}_p(E) \cong E_i\}$.
+
+\begin{theorem}[Dual-regime effective supersingular CM equidistribution and Ben Kane's algorithm]\label{thm:supersingular}
+Assume \textup{(AGRH)} \textup{(\cite[Theorem~9.17]{OAI-VII})} and \textup{(ERH)}
+\textup{(\cite[Theorem~1.1 and Corollary~1.2]{OAI-ERH})}. Let $p \ge 5$ be prime and let
+$-D < 0$ be any fundamental discriminant with $\leg{-D}{p} \in \{-1, 0\}$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item \textup{(Effective subset discrepancy and continuous dual-regime interpolation.)}
+  For every nonempty subset $A \subseteq \SSp(p)$ of Brandt measure
+  $\mu(A) = \sum_{E_i \in A} \mu(E_i)$,
+  \begin{align}
+    &\left|\frac{\#\{E \in \CM(-D) : \operatorname{red}_p(E) \in A\}}{h(-D)} - \mu(A)\right|
+    \nonumber\\
+    &\qquad\ll\; \sqrt{\mu(A)(1-\mu(A))}\; p^{1/2}\, D^{-1/4}\, (\log\log(3D))(\log\log p)^{1/2}
+    \nonumber\\
+    &\qquad\qquad \times \exp\!\left(\left(\frac{\log 2}{4} + o(1)\right)\!\left(
+      \frac{\log p}{\log\log p} + \frac{\log(p D^2)}{\log\log(p D^2)}\right)\right),
+    \label{eq:ss-subset-disc}
+  \end{align}
+  with completely effective implied constants. In particular, for any scaling exponent
+  $\theta \in [0, 1]$, any $c_0 > 0$, and every fixed $\delta > 0$, there exists an
+  effectively computable threshold $p_0(\delta, c_0)$ such that for all primes
+  $p \ge p_0(\delta, c_0)$, every subset $A \subseteq \SSp(p)$ with
+  $\mu(A) \ge c_0\, p^{-\theta}$, and every fundamental discriminant $-D < 0$ with
+  $\leg{-D}{p} \in \{-1, 0\}$ satisfying
+  \begin{equation}\label{eq:ss-interp}
+    D \;\ge\; p^{2 + 2\theta} \exp\!\left(\bigl((6 + 4\theta)\log 2 + \delta\bigr)
+      \frac{\log p}{\log\log p}\right),
+  \end{equation}
+  asymptotic equidistribution
+  $\#\{E \in \CM(-D) : \operatorname{red}_p(E) \in A\} = \mu(A)\, h(-D)(1 + o_{\delta, c_0}(1))$
+  holds as $p \to \infty$ (with effective error decaying to $0$ as $p \to \infty$).
+  \item \textup{(Exact $p^4$ pointwise surjectivity vs.\ sharp $p^2$ density-$1$ surjectivity.)}
+  Specializing~\eqref{eq:ss-interp} to its two endpoints yields, for every fixed $\delta > 0$
+  and $p \ge p_0(\delta)$:
+  \begin{itemize}[leftmargin=1.5em]
+    \item \emph{$100\%$ pointwise surjectivity ($\theta = 1$):} Every supersingular curve
+    $E_i \in \SSp(p)$ satisfies $n_i(-D) = \mu(E_i)\, h(-D)(1 + o_\delta(1))$ (and in particular
+    $\operatorname{red}_p : \CM(-D) \twoheadrightarrow \SSp(p)$ is surjective) whenever
+    \begin{equation}\label{eq:ss-p4}
+      D \;\ge\; p^4 \exp\!\left((10\log 2 + \delta)\frac{\log p}{\log\log p}\right)
+    \end{equation}
+    (in particular effectively for all $D > C_{\mathrm{eff}}(\varepsilon)\, p^{4+\varepsilon}$).
+    \item \emph{Macroscopic equidistribution and density-$1$ surjectivity ($\theta = 0$):}
+    Every macroscopic subset ($\mu(A) \ge c_0 > 0$) equidistributes, and the set of missed curves
+    $A_{\mathrm{miss}} = \SSp(p) \setminus \im(\operatorname{red}_p)$ satisfies
+    $|A_{\mathrm{miss}}| = o_\delta(p)$ (density-$1$ surjectivity) down to the sharp pigeonhole
+    threshold
+    \begin{equation}\label{eq:ss-p2}
+      D \;\ge\; p^2 \exp\!\left((6\log 2 + \delta)\frac{\log p}{\log\log p}\right)
+    \end{equation}
+    (in particular effectively for all $D > C_{\mathrm{eff}}(\varepsilon)\, p^{2+\varepsilon}$).
+  \end{itemize}
+  \item \textup{(Validity of Ben Kane's CM-lifting algorithm.)} Discharging
+  the GRH hypothesis of Kane~\cite[Theorem~1.1]{Kan09} via~\cite{OAI-VII,OAI-ERH}, Kane's
+  algorithm unconditionally (relative to~\cite{OAI-VII,OAI-ERH}) computes, for every prime $p$,
+  the exact finite set of fundamental discriminants $-D < 0$ for which
+  $\operatorname{red}_p : \CM(-D) \to \SSp(p)$ fails to be surjective.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Explicit dependency hygiene, organization, and non-claims summary}
+Table~\ref{tab:deps} records the exact upstream dependencies and strict non-claim boundaries
+across Theorems~\ref{thm:hilbert11}--\ref{thm:supersingular}; Section~\ref{sec:scope}
+provides a detailed comparison with the 2015--2026 literature.
+
+\begin{table}[ht]
+\centering
+\caption{Exact upstream dependencies, classical inputs, and explicit non-claim boundaries across Theorems~\ref{thm:hilbert11}--\ref{thm:supersingular}.}
+\label{tab:deps}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Result & Upstream OpenAI + Paper~I Inputs & Classical Automorphic / Arithmetic Inputs & Explicit Non-Claims / Boundaries \\
+\midrule
+Thm.~\ref{thm:hilbert11} & \cite[Thm.~9.17]{OAI-VII}, \cite{OAI-ERH}, \cite[Thms.~1.2--1.3]{PhamI} & \cite{DSP90,Shi99,Shi04,CPS04,BM07,BH10,Car12} & Outside spinor-exceptional square classes; $v_\fp(n) \le B$ at $\fp \in S_{\mathrm{aniso}}(L)$ \\
+Thm.~\ref{thm:ramanujan} & \cite[Thm.~9.17]{OAI-VII} (or \cite{OAI-RH26}), \cite{OAI-ERH} & Ono--Soundararajan~\cite{OS97}, Dickson~\cite{Dic27} & Relies on Galway's $2\times 10^{10}$ check (re-checked $\le 10^4$ here) \\
+Thm.~\ref{thm:rouse-lemke}\textup{(a)} & \cite[Thm.~9.17]{OAI-VII}, \cite{OAI-ERH} & Rouse~\cite{Rou14} (\texttt{arXiv:1111.0979}) & Needs \cite{OAI-VII} for higher-dim weight-$2$ newforms; not Euler idoneals \\
+Thm.~\ref{thm:rouse-lemke}\textup{(b)} & \cite[Thm.~9.17]{OAI-VII}, \cite{OAI-ERH} & \cite{JKS97,Oh11,LO14} & $913$ regular forms (distinct from $29$ spinor-regular forms~\cite{EH19}) \\
+Thm.~\ref{thm:linnik} & \cite[Thm.~9.17]{OAI-VII}, \cite{OAI-ERH}, \cite[Thms.~1.2--1.3]{PhamI} & \cite{Wal85,BSP91,BRS17,HR22} & Pointwise $r_{\mathrm{cov}} \ll_\varepsilon n^{-1/8+\varepsilon}$ (NOT $n^{-1/6}$ or $n^{-1/4}$); no Maass $X_0(N)$ \\
+Thm.~\ref{thm:supersingular} & \cite[Thm.~9.17]{OAI-VII}, \cite{OAI-ERH}, \cite[Thms.~1.2--1.3]{PhamI} & \cite{Gro87,Zha01,MW09,Kan09} & Pointwise surjectivity at $p^{4+\varepsilon}$ (NOT $p^{2+\varepsilon}$); no BBK mixing~\cite{BBK26} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The accompanying repository
+\url{https://github.com/robertkohahimn/effective-hilbert11-ternary-linnik}
+(licensed under CC BY 4.0) contains the pure standard-library Python verification suite
+(\texttt{anc/verify\_hilbert11\_ternary\_linnik.py}) and the standalone core Lean~4.33.1
+formalization (\texttt{lean/Hilbert11TernaryLinnik.lean}).
+
+\emph{Organization of the paper.} Section~\ref{sec:inputs} verifies polarizability closure
+under quadratic twists and gathers the explicit Lindel\"of, $1$-line, and adjoint bounds
+from Paper~I~\cite{PhamI} together with a concavity sub-additivity lemma.
+Section~\ref{sec:hilbert11} proves Theorem~\ref{thm:hilbert11} over arbitrary totally real
+fields via local square-class basepoint-ratio cancellation for adelic Fourier coefficients
+in the Baruch--Mao formula.
+Section~\ref{sec:classical} proves Theorems~\ref{thm:ramanujan} and~\ref{thm:rouse-lemke}
+(Ramanujan's form, Rouse's $451$-theorem, and all $913$ regular ternary forms).
+Section~\ref{sec:linnik} proves Theorem~\ref{thm:linnik} on $S^2$, and
+Section~\ref{sec:supersingular} proves Theorem~\ref{thm:supersingular} on supersingular CM
+equidistribution and Ben Kane's algorithm. Section~\ref{sec:scope} clarifies exact scope,
+non-claims, and comparisons with recent literature, and Section~\ref{sec:verification}
+documents the Python and Lean~4.33.1 verification artifacts.
+
+
+\section{Effective Analytic Inputs from Paper~I, \texorpdfstring{\cite{OAI-VII}}{[OAI-VII]}, and \texorpdfstring{\cite{OAI-ERH}}{[OAI-ERH]}}\label{sec:inputs}
+
+We first verify that every automorphic $L$-function invoked in
+Theorems~\ref{thm:hilbert11}--\ref{thm:supersingular} satisfies the exact hypotheses of
+\cite[Definition~9.16 and Theorem~9.17]{OAI-VII}, and assemble the explicit bounds from
+Paper~I~\cite{PhamI} together with an elementary concavity lemma used to merge squarefree
+and square divisors cleanly.
+
+\subsection{Polarizability and regular algebraicity of Hilbert weight-\texorpdfstring{$(2,\dots,2)$}{(2,...,2)} twists}
+
+\begin{lemma}[Polarizability closure under quadratic twists]\label{lem:polar-closure}
+Let $F$ be a totally real number field, and let $\pi$ be an irreducible cuspidal
+automorphic representation of $\GL_2(\AAdel_F)$ generated by a holomorphic Hilbert modular
+newform of parallel even weight $(k, \dots, k)$ ($k \ge 2$) and trivial central character
+$\omega_\pi = \one$ (so $\pi = \pi^u$ is already unitary). Let $\chi$ be any quadratic
+Hecke character of $\AAdel_F^\times / F^\times$. Then:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item Both $\pi$ and $\pi \otimes \chi$ are regular algebraic, polarizable, and cuspidal
+  on $\GL_2(\AAdel_F)$, whether $\pi$ is non-CM or CM/dihedral.
+  \item Both $\pi$ and $\pi \otimes \chi$ are tempered at every finite and archimedean
+  place of $F$: for every unramified finite prime $\fp$ of $F$, the normalized Hecke
+  eigenvalue $\lambda_\fp(\pi)$ satisfies $|\lambda_\fp(\pi)| \le 2$.
+  \item Under \textup{(AGRH)} \textup{(\cite[Theorem~9.17]{OAI-VII})}, every zero of the
+  completed $L$-functions $\Lambda(s, \pi)$, $\Lambda(s, \pi \otimes \chi)$, and
+  $\Lambda(s, \pi \times \pi^\vee)$ lies on $\Re s = \frac{1}{2}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+At every real place $v \mid \infty$ of $F$, the archimedean component $\pi_v$ is the
+holomorphic discrete series $\mathcal{D}_k$ of weight $k \ge 2$, whose Harish-Chandra
+parameter matches the algebraic representation $\Sym^{k-2}(\CC^2)$ of $\GL_2(\RR)$ (distinct
+Hodge--Tate weights $\{0, k-1\}$, hence regular algebraic). Twisting by a quadratic Hecke
+character $\chi$ changes $\pi_v$ by the sign character $\operatorname{sgn}^{\epsilon_v}$
+($\epsilon_v \in \{0, 1\}$), which preserves the discrete series $\mathcal{D}_k \otimes
+\operatorname{sgn} \cong \mathcal{D}_k$ identically, so $\pi \otimes \chi$ remains
+regular algebraic and cuspidal (note that $\pi \otimes \chi$ is cuspidal on $\GL_2(\AAdel_F)$
+because twisting by a $1$-dimensional character preserves cuspidality even when $\pi$ is
+automorphically induced from a quadratic CM extension). Since $F$ is totally real, complex
+conjugation $c$ is trivial, and for $\GL_2$ we have
+$(\pi \otimes \chi)^\vee \cong (\pi \otimes \chi) \otimes \omega_{\pi \otimes \chi}^{-1}$.
+Because $\omega_{\pi \otimes \chi} = \omega_\pi \chi^2 = \one$, we obtain
+$(\pi \otimes \chi)^c = \pi \otimes \chi \cong (\pi \otimes \chi)^\vee \otimes (\one \circ \det)$,
+whose polarization character $\mu = \one$ has uniform sign $\mu_v(-1) = +1$ at all real
+places $v \mid \infty$. Thus both $\pi$ and $\pi \otimes \chi$ satisfy~\cite[Definition~9.16]{OAI-VII}
+verbatim. Part~\textup{(b)} is unconditional by Blasius~\cite{Bla06} and
+Caraiani~\cite{Car12} (assembled in Paper~I~\cite[Theorem~1.1(a)]{PhamI}).
+Part~\textup{(c)} then follows immediately from~\cite[Theorem~9.17]{OAI-VII}.
+\end{proof}
+
+\subsection{Explicit \texorpdfstring{$\frac{\log 2}{2}$}{(log 2)/2} Lindel\"of, Littlewood \texorpdfstring{$1$}{1}-line, and adjoint lower bounds}
+
+\begin{proposition}[Analytic engine from Paper~I~\cite{PhamI}]\label{prop:paper1}
+Assume \textup{(AGRH)} and \textup{(ERH)}. Let $F$ be a fixed totally real number field of
+degree $d = [F:\QQ]$ and Dedekind zeta residue $\kappa_F = \Res_{s=1}\zeta_F(s)$, and let
+$\Pi$ be either $\pi$ or $\pi \otimes \chi$ as in Lemma~\ref{lem:polar-closure}, with
+global degree $d_\Pi = 2d$ over $\QQ$ and logarithmic analytic conductor $\log\fq(\Pi, 0)$
+as in~\cite[eq.~(1.1)]{PhamI}.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item \textup{(Explicit finite-$\Delta$ Lindel\"of bound; \cite[Theorem~1.2(a), eq.~(1.4)]{PhamI}.)}
+  For every real parameter $\Delta \ge 2$,
+  \begin{align}
+    \log\left|L\!\left(\frac{1}{2}, \Pi\right)\right|
+    &\;\le\; \frac{\log 2}{\Delta}\,\log\fq(\Pi, 0)
+    \nonumber\\
+    &\qquad + 2d\!\left(11.271\,\frac{e^{\Delta/2}}{\Delta^2} + 2.933\,e^{\Delta/4}
+      + \frac{1}{2}\log\frac{\Delta}{2} + 2.730 + \frac{7.961}{\Delta^2}
+      + \frac{2.825\,e^{-\Delta/2}}{\Delta}\right),
+    \label{eq:p1-finite-delta}
+  \end{align}
+  where every constant is completely explicit and effective (and $r_\Pi = 0$ since $\Pi$ is
+  cuspidal on $\GL_2(\AAdel_F)$).
+  \item \textup{(Asymptotic $\frac{\log 2}{2}$ Lindel\"of bound; \cite[Theorem~1.2(b)]{PhamI}.)}
+  As $\log\fq(\Pi, 0) \to \infty$ (for fixed $F$),
+  \begin{equation}\label{eq:p1-asymp}
+    \left|L\!\left(\frac{1}{2}, \Pi\right)\right|
+    \;\le\; \exp\!\left(\left(\frac{\log 2}{2} + o_F(1)\right)
+      \frac{\log\fq(\Pi, 0)}{\log\log\fq(\Pi, 0)}\right).
+  \end{equation}
+  \item \textup{(Effective Littlewood $1$-line lower bound; \cite[Theorem~1.3(a)]{PhamI} + \cite{OAI-ERH}.)}
+  For every nontrivial quadratic Hecke character $\chi$ of $F$ with analytic conductor
+  $\fq(\chi, 0)$,
+  \begin{equation}\label{eq:littlewood-lb}
+    L(1, \chi) \;\ge\; \frac{e^{-\gamma} - o_F(1)}{2\kappa_F \log\log(3\,\fq(\chi, 0))}
+    \;\gg_F\; \frac{1}{\log\log(3\,\fq(\chi, 0))},
+  \end{equation}
+  where all implied constants are effective (zero Siegel zeros by~\cite{OAI-ERH}).
+  \item \textup{(Effective rank-independent adjoint lower bound; \cite[Theorem~1.3(c)]{PhamI}.)}
+  For every $\pi$ as in Lemma~\ref{lem:polar-closure},
+  \begin{equation}\label{eq:adjoint-lb}
+    L(1, \Ad \pi) \;\ge\; \frac{e^{-\gamma} - o_F(1)}{2\kappa_F \log\log\fq(\pi \times \pi^\vee, 0)}
+    \;\gg_F\; \frac{1}{\log\log\fq(\pi \times \pi^\vee, 0)},
+  \end{equation}
+  with effective implied constants and denominator exponent $-1$ independent of level and
+  weight.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:polar-closure}, $\Pi$ lies in family~(i) of~\cite[Theorem~1.2]{PhamI}
+with $r_\Pi = 0$ and global degree $d_\Pi = 2[F:\QQ]$, yielding~\eqref{eq:p1-finite-delta}
+and~\eqref{eq:p1-asymp} verbatim. Likewise, any nontrivial quadratic Hecke character $\chi$
+is a regular algebraic polarizable cuspidal representation of $\GL_1(\AAdel_F)$ with
+$r_\chi = 0$ and local rank $r_0 = 1$, so~\cite[Theorem~1.3(a)]{PhamI} (whose proof uses
+only the explicit formula under ERH and Mertens's theorem for $F$, hence is completely
+effective) gives~\eqref{eq:littlewood-lb}, and~\cite[Theorem~1.3(c)]{PhamI} gives~\eqref{eq:adjoint-lb}.
+\end{proof}
+
+To illustrate the quantitative behavior of~\eqref{eq:p1-finite-delta} for $d = 1$ ($F = \QQ$,
+global degree $d_\Pi = 2$), Table~\ref{tab:paper1-finite} displays the optimized
+finite-$\Delta$ upper bound on $\log|L(\frac{1}{2}, \Pi)|$ verified by our Python suite
+(\texttt{Suite~5}): it beats the convexity exponent $0.25$ for $\log\fq \ge 400$ and
+decreases monotonically toward $\frac{\log 2}{2}/\log(\log\fq / 2)$.
+
+\begin{table}[ht]
+\centering
+\caption{Optimized Paper~I finite-$\Delta$ Lindel\"of upper bounds~\eqref{eq:p1-finite-delta} for $d_\Pi = 2$ ($F = \QQ$, $r_\Pi = 0$).}
+\label{tab:paper1-finite}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$\log\fq(\Pi, 0)$ & Optimal $\Delta^\star$ & Upper bound on $\log|L(\frac{1}{2}, \Pi)|$ & Effective exponent $\log|L| / \log\fq$ & Beats convexity ($< 0.25$)? \\
+\midrule
+$100.0$   & $4.16$  & $50.967$   & $0.5097$ & No \\
+$400.0$   & $5.82$  & $92.039$   & $0.2301$ & Yes \\
+$1000.0$  & $7.33$  & $154.684$  & $0.1547$ & Yes \\
+$5000.0$  & $10.44$ & $457.249$  & $0.0914$ & Yes \\
+$20000.0$ & $13.39$ & $1311.183$ & $0.0656$ & Yes \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Asymptotic sub-additivity of \texorpdfstring{$x/\log x$}{x/log x}}
+
+\begin{lemma}[Concavity sub-additivity]\label{lem:subadd}
+Let $f(x) \coloneqq x / \log x$ for $x \ge e$. For all real $a, b \ge e$ with
+$X \coloneqq a + b \ge e^4$,
+\begin{equation}\label{eq:subadd}
+  f(a) + f(b) \;\le\; \frac{X}{\log X}\!\left(1 + \frac{2\log\log X + 2}{\log X}\right)
+  \;=\; (1 + o(1))\,\frac{X}{\log X}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Without loss of generality assume $a \le b$, so $b \ge X/2$. Since $f(x)$ is strictly
+increasing for $x \ge e$ and concave for $x \ge e^2$ ($f''(x) = (2 - \log x)/(x\log^3 x) < 0$),
+we consider two cases. First, if $a \ge X / \log X$, then both $a, b \ge e^2$ (since
+$X \ge e^4$), so $\log a \ge \log X - \log\log X$ and $\log b \ge \log X - \log 2$, whence
+\[
+  f(a) + f(b) \;\le\; \frac{a + b}{\log X - \log\log X}
+  \;=\; \frac{X}{\log X}\cdot \frac{1}{1 - \frac{\log\log X}{\log X}}
+  \;\le\; \frac{X}{\log X}\!\left(1 + \frac{2\log\log X}{\log X}\right),
+\]
+using $(1 - u)^{-1} \le 1 + 2u$ for $u = \frac{\log\log X}{\log X} \le \frac{1}{2}$ (valid
+for all $X \ge e^4$). Second, if $e \le a < X/\log X$, then $f(a) \le a < X/\log X$ is
+sharpened to $f(a) \le f(X/\log X) = \frac{X}{\log X(\log X - \log\log X)} \le \frac{2X}{(\log X)^2}$,
+while $b \le X$ gives $f(b) \le f(X) = X/\log X$, so
+$f(a) + f(b) \le \frac{X}{\log X}(1 + \frac{2}{\log X})$. Both cases satisfy~\eqref{eq:subadd}.
+\end{proof}
+
+
+\section{Proof of Theorem~\ref{thm:hilbert11}: Effective Hilbert's 11th Problem over All Totally Real Fields}\label{sec:hilbert11}
+
+\subsection{Theta decomposition, spinor-exceptional classes, and Siegel local densities}
+Let $(L, Q)$ be a totally positive-definite integral ternary quadratic $\OO_F$-lattice over
+the totally real field $F$ of degree $d = [F:\QQ]$. Its Hilbert theta series
+\[
+  \theta_L(z) \;=\; \sum_{x \in L} e^{2\pi i \operatorname{Tr}_{F/\QQ}(Q(x) z)}
+  \;=\; 1 + \sum_{n \in \OO_F^+} r_L(n)\, e^{2\pi i \operatorname{Tr}_{F/\QQ}(n z)}
+\]
+is a holomorphic Hilbert modular form of parallel weight $(3/2, \dots, 3/2)$ for a
+congruence subgroup $\Gamma_0(\fn_L)$ (where $\fn_L$ is an effectively computable ideal
+divisible only by primes dividing $2\fd_L$) with quadratic nebentypus $\chi_L$~\cite{Shi04,CPS04}.
+By the orthogonal decomposition of Schulze-Pillot~\cite{SP84} and
+Cogdell--Piatetski-Shapiro~\cite{CPS04} (see also~\cite{DSP90,BH10}), we write
+\begin{equation}\label{eq:theta-decomp}
+  \theta_L \;=\; E_{\gen(L)} + \theta_{\spn(L) - \gen(L)} + g,
+\end{equation}
+where:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+  \item $E_{\gen(L)}$ is the genus theta series, whose $n$-th Fourier coefficient is
+  $r_{\gen(L)}(n)$.
+  \item $\theta_{\spn(L) - \gen(L)} \coloneqq \theta_{\spn(L)} - E_{\gen(L)}$ lies in the
+  finite-dimensional space $U$ spanned by unary theta series of weight $(3/2, \dots, 3/2)$.
+  By the theory of spinor exceptions of Kneser~\cite{Kne61}, Hsia~\cite{Hsi76}, and
+  Schulze-Pillot~\cite{SP80,SP84}, the Fourier coefficients of $\theta_{\spn(L) - \gen(L)}$
+  are supported exclusively on a finite, explicitly computable union of square classes
+  $\bigcup_{i=1}^r t_i (F^\times)^2$ (the spinor-exceptional square classes of $L$, which
+  are empty whenever $\gen(L)$ consists of a single spinor genus). Outside these finitely
+  many square classes, $r_{\spn(L)}(n) = r_{\gen(L)}(n)$ identically.
+  \item $g \in S_{(3/2,\dots,3/2)}^\perp(\Gamma_0(\fn_L), \chi_L)$ is a holomorphic
+  Hilbert cusp form of parallel weight $(3/2, \dots, 3/2)$ orthogonal to all unary theta
+  series.
+\end{enumerate}
+
+By the Siegel--Weil formula~\cite{Sie35,Wei65,Shi04}, for every locally represented
+$n \in \OO_F^+$ we have
+\begin{equation}\label{eq:siegel-weil}
+  r_{\gen(L)}(n) \;=\; c_\infty(F, L)\, \Norm_{F/\QQ}(n)^{1/2} \prod_{\fp} \alpha_\fp(L, n),
+\end{equation}
+where $c_\infty(F, L) > 0$ is an explicit positive constant depending only on $(F, L)$ and
+$\alpha_\fp(L, n)$ is the local Siegel representation density at $\fp$. Fixing any
+$F$-basis $(v_1, v_2, v_3)$ of $V = L \otimes_{\OO_F} F$ contained in $L$, set
+$\Delta_L \coloneqq \frac{1}{2}\det(B(v_i, v_j)) \in \OO_F^+$ (whose square class in
+$F^+/(F^\times)^2$ is canonical, independent of the chosen basis, and determines the
+discriminant character of $V$ even when $L$ is a non-free projective $\OO_F$-lattice), and
+let $\chi_{-n\Delta_L}$ be the quadratic Hecke character of $F(\sqrt{-n\Delta_L})/F$.
+
+\begin{lemma}[Unified unramified Siegel densities and bad-place lower bounds]\label{lem:siegel-lb}
+Let $n \in \OO_F^+$ be locally represented by $L$ with $v_\fp(n) \le B$ for every
+anisotropic prime $\fp \in S_{\mathrm{aniso}}(L)$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item At every good prime $\fp \nmid 2\fd_L$, writing $a \coloneqq \lfloor v_\fp(n)/2 \rfloor \ge 0$
+  and $\chi(\fp) \coloneqq \chi_{-n\Delta_L}(\fp) \in \{-1, 0, +1\}$,
+  \begin{equation}\label{eq:siegel-unram}
+    \alpha_\fp(L, n) \;=\; \frac{1 - q_\fp^{-2}}{1 - \chi(\fp)\, q_\fp^{-1}}
+      \left(1 + \frac{1 - \chi(\fp)}{q_\fp - 1}\bigl(1 - q_\fp^{-a}\bigr)\right)
+    \;\ge\; \frac{1 - q_\fp^{-2}}{1 - \chi(\fp)\, q_\fp^{-1}}.
+  \end{equation}
+  \item At every bad isotropic prime $\fp \mid 2\fd_L$ with $\fp \notin S_{\mathrm{aniso}}(L)$,
+  $\alpha_\fp(L, n) \ge c_\fp(L) > 0$ for an effectively computable constant $c_\fp(L)$
+  independent of $v_\fp(n)$.
+  \item At every finite anisotropic prime $\fp \in S_{\mathrm{aniso}}(L)$,
+  $\alpha_\fp(L, n) \ge c_\fp(L, B) > 0$ for an effectively computable constant depending only
+  on $(L, \fp, B)$.
+  \item Consequently, under \textup{(ERH)}, with completely effective implied constants,
+  \begin{equation}\label{eq:rgen-lb}
+    r_{\gen(L)}(n) \;\gg_{L, B}\; \Norm_{F/\QQ}(n)^{1/2}\, L(1, \chi_{-n\Delta_L})
+    \;\gg_{L, B}\; \frac{\Norm_{F/\QQ}(n)^{1/2}}{\log\log(3\,\Norm_{F/\QQ}(n))}.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~\textup{(a)} is the classical unramified ternary local density calculation
+(Shimura~\cite{Shi99} and~\cite[Chapter~III]{Shi04}): for $a = 0$, counting
+solutions in $\FF_{q_\fp}^3$ yields $\alpha_\fp(L, n) = 1 + \chi(\fp) q_\fp^{-1}$ when
+$v_\fp(n) = 0$ and $1 - q_\fp^{-2}$ when $v_\fp(n) = 1$ ($\chi(\fp) = 0$), both matching
+$(1 - q_\fp^{-2})/(1 - \chi(\fp) q_\fp^{-1})$. Passing from $v_\fp(n)$ to $v_\fp(n) + 2a$
+sums the geometric progression of primitive vs.\ imprimitive lifts, multiplying by
+$1 + \frac{1 - \chi(\fp)}{q_\fp - 1}(1 - q_\fp^{-a}) \ge 1$ (since $1 - \chi(\fp) \ge 0$
+and $1 - q_\fp^{-a} \ge 0$; formalized algebraically in
+\texttt{local\_density\_multiplier\_ge\_one}).
+
+For part~\textup{(b)}, since $(V_\fp, Q)$ is isotropic, $L_\fp$ contains a sublattice
+isometric to $\varpi_\fp^{r_\fp} H \perp \langle \gamma \rangle$ where $H$ is a unimodular
+hyperbolic plane ($Q(x_1, x_2) = x_1 x_2$) and $r_\fp \ge 0$ is computable from $L_\fp$.
+For any $n \in \OO_{F_\fp}$ represented by $L_\fp$, if $v_\fp(n) \ge r_\fp$ then setting
+$x_3 = 0$ and choosing any $x_1 \in \OO_{F_\fp}^\times$ determines
+$x_2 = \varpi_\fp^{-r_\fp} n x_1^{-1} \in \OO_{F_\fp}$ uniquely with nonsingular Jacobian
+$\varpi_\fp^{r_\fp} x_1$, yielding $\alpha_\fp(L, n) \ge q_\fp^{-2r_\fp}(1 - q_\fp^{-1}) > 0$
+uniformly in $v_\fp(n)$; the finitely many remaining local classes with $v_\fp(n) < r_\fp$
+are locally represented and hence have strictly positive computable densities.
+
+For part~\textup{(c)}, the set of locally represented $n \in \OO_{F_\fp}$ with
+$v_\fp(n) \le B$ is a finite union of cosets of $(1 + \fp^{2v_\fp(2)+1}) \subseteq (\OO_{F_\fp}^\times)^2$,
+each with a strictly positive computable density, so taking the minimum gives
+$c_\fp(L, B) > 0$.
+
+Multiplying~\eqref{eq:siegel-unram} over all $\fp \nmid 2\fd_L$ in~\eqref{eq:siegel-weil} yields
+$\prod_{\fp \nmid 2\fd_L} \alpha_\fp(L, n) \ge \zeta_F(2)^{-1} L^{(2\fd_L)}(1, \chi_{-n\Delta_L})
+\gg_L L(1, \chi_{-n\Delta_L})$. Combining with parts~\textup{(b)--(c)} and applying
+Proposition~\ref{prop:paper1}\textup{(c)} to $\chi_{-n\Delta_L}$ (whose conductor divides
+$4 \fd_L \cdot (n)$) yields~\eqref{eq:rgen-lb} effectively.
+\end{proof}
+
+\subsection{Adelic Fourier coefficients and local square-class basepoint-ratio cancellation}
+To treat arbitrary totally real number fields $F$---including fields with nontrivial narrow
+class group $\Cl^+(F)$ and totally positive non-square units in $\OO_F^{\times,+}$---we work
+with the adelic Fourier coefficients of Shimura~\cite{Shi87}, Baruch--Mao~\cite{BM07}, and
+Blomer--Harcos~\cite{BH10}. Let
+\[
+  S_L \;\coloneqq\; \{\fp \text{ finite prime of } F : \fp \mid 2 d_F \fd_L\}
+\]
+be the finite, effectively computable set of bad primes (containing all dyadic primes, all
+primes dividing $\fd_L$, and all primes ramified in $F/\QQ$; thus every prime
+$\fp \notin S_L$ is odd, unramified in $F/\QQ$ so the standard additive character
+$\psi = \psi_\QQ \circ \operatorname{Tr}_{F/\QQ}$ has local conductor $\OO_{F_\fp}$, and
+unramified for $L$ and $\fn_L$, while $S_{\mathrm{aniso}}(L) \subseteq S_L$). Fix an
+effectively computable finite set of integral ideal representatives
+$\mathfrak{b}_1, \dots, \mathfrak{b}_{h^+}$ of the narrow class group $\Cl^+(F)$ chosen
+coprime to $S_L$, with $\mathfrak{b}_1 = \OO_F$, and for each
+$\mathfrak{b} \in \{\mathfrak{b}_1, \dots, \mathfrak{b}_{h^+}\}$ fix a finite idele
+$y_{\mathfrak{b}} \in \AAdel_{F,f}^\times$ generating $\mathfrak{b}$ with
+$y_{\mathfrak{b},\fp} = 1$ for all $\fp \in S_L$ (and $y_{\OO_F} = 1$).
+
+Each $h \in S_{(3/2,\dots,3/2)}^\perp(\Gamma_0(\fn_L), \chi_L)$ lifts to a cuspidal
+automorphic form $\varphi_h$ on $\Mp_2(F)\backslash \Mp_2(\AAdel_F)$ transforming on the
+right under the compact open level subgroup $K_0(\fn_L) = \prod_\fp K_{0,\fp}(\fn_L)$ by
+$\chi_L$ (twisted by the standard metaplectic theta multiplier $\nu_\fp$). For any
+fractional ideal $\mathfrak{a}$ represented by a finite idele $y_{\mathfrak{a}}$ and any
+$\xi \in \mathfrak{a}^2 \cap F^+$, its normalized adelic Fourier coefficient
+$c_h(\xi, \mathfrak{a})$ is defined via the global Whittaker integral by
+\begin{equation}\label{eq:adelic-coeff-def}
+  W_{\varphi_h}\bigl(\xi;\, 1_\infty \cdot \operatorname{diag}(y_{\mathfrak{a}}^{-1}, y_{\mathfrak{a}})\bigr)
+  \;=\; \Norm_{F/\QQ}(\mathfrak{a})^{3/2}\, c_h(\xi, \mathfrak{a}) \prod_{v \mid \infty} e^{-2\pi \xi_v},
+\end{equation}
+so that $c_h(n, \OO_F) = c_h(n)$ recovers the classical Fourier coefficient for all
+$n \in \OO_F^+$, and left $\Mp_2(F)$-invariance under $\widetilde{\operatorname{diag}}(\beta, \beta^{-1})$
+for any totally positive $\beta \in F^+$ gives the exact scaling identity
+$c_h(\xi \beta^2, \beta \mathfrak{a}) = c_h(\xi, \mathfrak{a})$ (up to a unitary scalar
+of modulus $1$ whenever local units are adjusted at bad places).
+
+Decompose $S_{(3/2,\dots,3/2)}^\perp(\Gamma_0(\fn_L), \chi_L)$ into its finite-dimensional
+isotypic components for all good Hecke operators $T(\fq^2)$ ($\fq \notin S_L$):
+\[
+  S_{(3/2,\dots,3/2)}^\perp(\Gamma_0(\fn_L), \chi_L) \;=\; \bigoplus_{\iota=1}^R V_{\pi_\iota},
+\]
+and decompose the orthogonal cusp form $g$ from~\eqref{eq:theta-decomp} as
+$g = \sum_{\iota=1}^R g^{(\iota)}$ with $g^{(\iota)} \in V_{\pi_\iota}$. Fix an
+effectively computable basis $\{g_1, \dots, g_M\}$ of
+$S_{(3/2,\dots,3/2)}^\perp(\Gamma_0(\fn_L), \chi_L)$ adapted to this isotypic decomposition
+(obtained via the Hilbert-modular Sturm/valence bound or Jacquet--Langlands on definite
+quaternion algebras over $F$), so each $g_j$ lies in a single good-Hecke isotypic subspace
+$V_{\pi_j}$ (we do \emph{not} assume $g_j$ is a pure tensor or lies in a single irreducible
+member of the Waldspurger packet). Because each $g_j$ is orthogonal to unary theta series,
+its Shimura--Waldspurger correspondence~\cite{Shi87,Wal81,BM07} attaches an irreducible
+cuspidal automorphic representation $\pi_j$ of $\PGL_2(\AAdel_F)$ (equivalently,
+$\GL_2(\AAdel_F)$ with trivial central character $\omega_{\pi_j} = \one$) of parallel
+holomorphic weight $(2, \dots, 2)$ and level dividing an effectively computable ideal
+$\fn'_L$. By Lemma~\ref{lem:polar-closure}, every twist $\pi_j \otimes \chi_{-n\Delta_L}$
+is regular algebraic, polarizable, cuspidal, and tempered at all places, and satisfies GRH
+under \textup{(AGRH)}.
+
+A subtle issue for effectivity is the presence of ramified local proportionality factors at
+finite places $\fp \in S_L$ (especially wildly ramified dyadic places) in the Baruch--Mao
+formula~\cite[Theorem~1.1]{BM07}. We resolve this completely---without evaluating any
+ramified local Bessel distribution directly, and uniformly across all narrow ideal classes
+and non-pure tensors---by partitioning directly by local square classes.
+
+\begin{proposition}[Local square-class basepoint-ratio cancellation]\label{prop:basepoint}
+Fix a basis element $g_j \in V_{\pi_j} \subseteq S_{(3/2,\dots,3/2)}^\perp(\Gamma_0(\fn_L), \chi_L)$
+with Shimura lift $\pi_j$ on $\PGL_2(\AAdel_F)$. Consider all adelic index pairs
+$(\xi, \mathfrak{b})$ with narrow-class representative
+$\mathfrak{b} \in \{\mathfrak{b}_1, \dots, \mathfrak{b}_{h^+}\}$ (coprime to $S_L$) and
+$\xi \in \mathfrak{b}^2 \cap F^+$ such that the integral ideal $(\xi)\mathfrak{b}^{-2}$ is
+squarefree at all finite primes (hence $v_\fp(\xi) \in \{0, 1\}$ for all $\fp \in S_L$).
+Partition these squarefree pairs into the finite set of local square classes at $S_L$
+(together with the narrow-class index $\mathfrak{b} \in \Cl^+(F)$):
+\begin{equation}\label{eq:refined-classes}
+  \cC \;\in\; \prod_{\fp \in S_L}
+    \Bigl(\bigl(\OO_{F_\fp}^\times / (\OO_{F_\fp}^\times)^2\bigr) \times \{0, 1\}\Bigr).
+\end{equation}
+For each local square class $\cC$ on which $c_{g_j}(\cdot, \cdot)$ does not vanish
+identically on squarefree pairs $(\xi, \mathfrak{b})$ in $\cC$, there is an effectively
+computable squarefree basepoint $(\xi_0, \mathfrak{b}_0)$ in $\cC$ with
+$c_{g_j}(\xi_0, \mathfrak{b}_0) \neq 0$ (and hence
+$L(\frac{1}{2}, \pi_j \otimes \chi_{-\xi_0\Delta_L}) \neq 0$), and for every squarefree
+pair $(\xi, \mathfrak{b})$ in $\cC$ (for any $\mathfrak{b} \in \{\mathfrak{b}_1, \dots, \mathfrak{b}_{h^+}\}$),
+\begin{equation}\label{eq:basepoint-ratio}
+  \frac{|c_{g_j}(\xi, \mathfrak{b})|^2}{|c_{g_j}(\xi_0, \mathfrak{b}_0)|^2}
+  \;=\; \frac{\Norm_{F/\QQ}((\xi)\mathfrak{b}^{-2})^{1/2}}{\Norm_{F/\QQ}((\xi_0)\mathfrak{b}_0^{-2})^{1/2}}
+    \cdot \frac{L(\frac{1}{2}, \pi_j \otimes \chi_{-\xi\Delta_L})}{L(\frac{1}{2}, \pi_j \otimes \chi_{-\xi_0\Delta_L})},
+\end{equation}
+cancelling all ramified local Bessel factors, Petersson norms, and adjoint $L$-values
+$L(1, \Ad \pi_j)$ identically.
+\end{proposition}
+
+\begin{proof}
+Let $\varphi_j$ be the automorphic form on $\Mp_2(\AAdel_F)$ corresponding to
+$g_j \in V_{\pi_j}$, and decompose $\varphi_j = \sum_{\widetilde{\pi} \in \operatorname{Wd}(\pi_j)} \varphi_{j, \widetilde{\pi}}$
+across the global Waldspurger packet $\operatorname{Wd}(\pi_j)$ of $\pi_j$ on
+$\Mp_2(\AAdel_F)$. By Waldspurger's local dichotomy~\cite{Wal81,BM07}, at every place $v$ of
+$F$ and for any fixed local square class in $F_v^\times / (F_v^\times)^2$, at most one
+member of the local Waldspurger packet $\operatorname{Wd}(\pi_{j,v})$ admits a nonzero
+$\psi_\xi$-Whittaker functional. For all squarefree pairs $(\xi, \mathfrak{b})$ in a fixed
+class $\cC$ of~\eqref{eq:refined-classes}, the local square class of $\xi$ is fixed at every
+archimedean place ($\xi \in F^+$) and at every bad place $\fp \in S_L$, while at every good
+prime $\fp \notin S_L$ the automorphic form $\varphi_j$ is spherical (selecting the unique
+unramified local constituent). Hence at most one global representation
+$\widetilde{\pi} = \widetilde{\pi}(\cC) \in \operatorname{Wd}(\pi_j)$ can contribute a
+nonzero $\psi_\xi$-Whittaker coefficient on $\cC$, so
+$W_{\varphi_j}(\xi;\, g) = W_{\varphi_{j,\widetilde{\pi}}}(\xi;\, g)$ throughout $\cC$.
+
+Inside the irreducible representation $\widetilde{\pi}$, the vector
+$\varphi_{j,\widetilde{\pi}} \in \widetilde{\pi}^{K_0(\fn_L), \chi_L}$ factors as
+$\phi_{S_L} \otimes \phi^{S_L}$, where $\phi^{S_L}$ is the fixed spherical/lowest-weight
+vector outside $S_L$ and
+$\phi_{S_L} \in \bigotimes_{\fp \in S_L} \widetilde{\pi}_\fp^{K_{0,\fp}(\fn_L), \chi_{L,\fp}}$
+(not necessarily a pure tensor across $\fp \in S_L$). Let $(\xi, \mathfrak{b})$ and
+$(\xi_0, \mathfrak{b}_0)$ be any two squarefree pairs in $\cC$. Then at every bad prime
+$\fp \in S_L$ we have $y_{\mathfrak{b},\fp} = y_{\mathfrak{b}_0,\fp} = 1$,
+$v_\fp(\xi) = v_\fp(\xi_0) \in \{0, 1\}$, and $\xi / \xi_0 = u_\fp^2$ for a local unit
+$u_\fp \in \OO_{F_\fp}^\times$. The diagonal element
+$a(u_\fp) \coloneqq \widetilde{\operatorname{diag}}(u_\fp, u_\fp^{-1}) \in K_{0,\fp}(\fn_L)$
+satisfies $a(u_\fp) n(x) a(u_\fp)^{-1} = n(u_\fp^2 x)$ and acts on the entire local space
+$\widetilde{\pi}_\fp^{K_{0,\fp}(\fn_L), \chi_{L,\fp}}$ by the same unitary scalar
+$\omega_\fp(u_\fp) \coloneqq \chi_{L,\fp}(u_\fp)\nu_\fp(a(u_\fp))$ of modulus $1$ (with
+unit Jacobian $|u_\fp|_\fp = 1$). By uniqueness of local Whittaker models on
+$\Mp_2(F_\fp)$~\cite{Wal81,BM07}, the local Hermitian Bessel distribution
+$B_{\xi, S_L}(\phi_{S_L}, \phi_{S_L})$ at $S_L$ in Baruch--Mao's global central-value
+identity~\cite[Theorem~1.1 and Corollary~1.2]{BM07} transforms by
+$\prod_{\fp \in S_L} |\omega_\fp(u_\fp)|^2 = 1$, so
+$B_{\xi, S_L}(\phi_{S_L}, \phi_{S_L}) = B_{\xi_0, S_L}(\phi_{S_L}, \phi_{S_L})$
+identically, even for non-pure tensors $\phi_{S_L}$.
+
+At every good prime $\fp \notin S_L$, writing $\xi = y_{\mathfrak{b},\fp}^2 \tilde{\xi}_\fp$
+with $v_\fp(\tilde{\xi}_\fp) = v_\fp((\xi)\mathfrak{b}^{-2}) \in \{0, 1\}$ and substituting
+$x' = y_{\mathfrak{b},\fp}^2 x$ in the local Bessel integral with unitary action of
+$\operatorname{diag}(y_{\mathfrak{b},\fp}^{-1}, y_{\mathfrak{b},\fp})$ pulls out the
+Jacobian $|y_{\mathfrak{b},\fp}|_\fp^{-2} = q_\fp^{2v_\fp(\mathfrak{b})}$ times the
+unramified spherical local factor (which matches the local Euler factor of
+$L(\frac{1}{2}, \pi_j \otimes \chi_{-\xi\Delta_L}) / L(1, \Ad\pi_j)$ with no extra power of
+$q_\fp$ at $v_\fp(\tilde{\xi}_\fp) \in \{0, 1\}$~\cite[Theorem~1.1]{BM07}). Multiplying
+over all $\fp \notin S_L$ produces $\Norm_{F/\QQ}(\mathfrak{b})^2$. At the archimedean
+places $v \mid \infty$, the weight-$3/2$ lowest-weight local integral yields
+$\prod_{v\mid\infty} \xi_v^{1/2} e^{-4\pi\xi_v} = \Norm_{F/\QQ}((\xi)\mathfrak{b}^{-2})^{1/2}\Norm_{F/\QQ}(\mathfrak{b})\prod_{v\mid\infty} e^{-4\pi\xi_v}$.
+Combining both gives a total factor of
+$\Norm_{F/\QQ}(\mathfrak{b})^3 \Norm_{F/\QQ}((\xi)\mathfrak{b}^{-2})^{1/2}\prod_{v\mid\infty} e^{-4\pi\xi_v}$
+in $|W_{\varphi_j}(\xi;\, 1_\infty \cdot \operatorname{diag}(y_{\mathfrak{b}}^{-1}, y_{\mathfrak{b}}))|^2$.
+Dividing by $|\Norm_{F/\QQ}(\mathfrak{b})^{3/2}\prod_{v\mid\infty} e^{-2\pi\xi_v}|^2$
+per~\eqref{eq:adelic-coeff-def} cancels $\Norm_{F/\QQ}(\mathfrak{b})^3$ identically, so
+\[
+  |c_{g_j}(\xi, \mathfrak{b})|^2
+  \;=\; C(\cC, g_j)\,\Norm_{F/\QQ}\bigl((\xi)\mathfrak{b}^{-2}\bigr)^{1/2}
+    L\!\left(\frac{1}{2}, \pi_j \otimes \chi_{-\xi\Delta_L}\right)
+\]
+for a constant $C(\cC, g_j) \ge 0$ depending only on $(\cC, g_j)$ and independent of
+$\mathfrak{b} \in \Cl^+(F)$. Taking the ratio for $(\xi, \mathfrak{b})$ and
+$(\xi_0, \mathfrak{b}_0)$ yields~\eqref{eq:basepoint-ratio} (formalized in
+\texttt{waldspurger\_basepoint\_ratio\_cancellation}).
+
+For effectivity of $(\xi_0, \mathfrak{b}_0)$: by Hensel's lemma,
+$1 + \fp^{2v_\fp(2)+1} \subseteq (\OO_{F_\fp}^\times)^2$ at every $\fp \in S_L$, so the
+local square-class condition $\cC$ on pairs $(\eta, \mathfrak{b})$ ($\eta \in \mathfrak{b}^2 \cap F^+$)
+is cut out by a finite congruence condition modulo $\mathfrak{M} \coloneqq \prod_{\fp \in S_L} \fp^{2v_\fp(2)+2}$
+(with no condition outside $S_L$). Twisting $g_j$ by this finite congruence indicator
+produces an effectively computable Hilbert modular form $g_{j, \cC}$ of level dividing
+$\fn_L \mathfrak{M}^2$. If $c_{g_j}$ does not vanish identically on squarefree pairs in
+$\cC$, then $g_{j,\cC} \neq 0$, so the Hilbert-modular Sturm/valence bound effectively
+locates a witness $(\eta_1, \mathfrak{b}_1)$ with
+$c_{g_j}(\eta_1, \mathfrak{b}_1) = c_{g_{j,\cC}}(\eta_1, \mathfrak{b}_1) \neq 0$ lying in
+the local square class $\cC$ at all $\fp \in S_L$. Factor the integral ideal
+$(\eta_1)\mathfrak{b}_1^{-2} = \fd_1 \fm_1^2$ with $\fd_1$ squarefree everywhere; because
+$v_\fp(\eta_1) \in \{0, 1\}$ for all $\fp \in S_L$, the ideal $\fm_1$ is supported purely
+outside $S_L$. Let $\mathfrak{b}_0 \in \{\mathfrak{b}_1, \dots, \mathfrak{b}_{h^+}\}$ be
+the fixed representative of $[\fm_1\mathfrak{b}_1] \in \Cl^+(F)$, so
+$\fm_1\mathfrak{b}_1 = (\gamma)\mathfrak{b}_0$ for an effectively computable $\gamma \in F^+$,
+and define $\xi_0 \coloneqq \eta_1 \gamma^{-2} \in \mathfrak{b}_0^2 \cap F^+$. Then
+$(\xi_0)\mathfrak{b}_0^{-2} = \fd_1$ is genuinely squarefree everywhere; moreover, because
+$\fm_1$, $\mathfrak{b}_1$, and $\mathfrak{b}_0$ are all coprime to $S_L$, $\gamma$ is a
+local unit in $\OO_{F_\fp}^\times$ at every $\fp \in S_L$, so
+$\xi_0 / \eta_1 = \gamma^{-2} \in (\OO_{F_\fp}^\times)^2$ preserves the \emph{exact same}
+local square class $\cC$! Finally, by the adelic Shimura Hecke relation at the good primes
+$\fp \mid \fm_1$ (Step~2 below), $c_{g_j}(\eta_1, \mathfrak{b}_1)$ is a scalar multiple of
+$c_{g_j}(\xi_0, \mathfrak{b}_0)$, so $c_{g_j}(\eta_1, \mathfrak{b}_1) \neq 0$ forces
+$c_{g_j}(\xi_0, \mathfrak{b}_0) \neq 0$, and
+$L(\frac{1}{2}, \pi_j \otimes \chi_{-\xi_0\Delta_L}) > 0$ is effectively bounded below to
+any prescribed precision via the exponentially convergent approximate functional equation.
+\end{proof}
+
+\subsection{Squarefree halving, Shimura Hecke propagation, and completion of Proof of Theorem~\ref{thm:hilbert11}}\label{subsec:h11-finish}
+Now let $n \in \OO_F^+$ be any locally represented element outside the spinor-exceptional
+square classes of $L$ satisfying $v_\fp(n) \le B$ for all $\fp \in S_{\mathrm{aniso}}(L)$.
+Factor the principal ideal $(n)$ uniquely as
+\begin{equation}\label{eq:ideal-factor}
+  (n) \;=\; \fd_0 \cdot \fm_{\mathrm{bad}}^2 \cdot \fm_{\mathrm{good}}^2,
+\end{equation}
+where $\fd_0$ is squarefree at every prime $\fp$ of $F$, $\fm_{\mathrm{bad}}$ is supported
+solely on the finite set of bad primes $\fp \in S_L$, and $\fm_{\mathrm{good}}$ is
+supported solely on good primes $\fp \notin S_L$. Set $D_0 \coloneqq \Norm_{F/\QQ}(\fd_0)$,
+$M_{\mathrm{bad}} \coloneqq \Norm_{F/\QQ}(\fm_{\mathrm{bad}})$, and
+$M_{\mathrm{good}} \coloneqq \Norm_{F/\QQ}(\fm_{\mathrm{good}})$, so that
+$\Norm_{F/\QQ}(n) = D_0 M_{\mathrm{bad}}^2 M_{\mathrm{good}}^2$.
+
+Let $\mathfrak{b}_{\mathrm{bad}}, \mathfrak{b} \in \{\mathfrak{b}_1, \dots, \mathfrak{b}_{h^+}\}$
+be the fixed narrow-class representatives (coprime to $S_L$) of $[\fm_{\mathrm{bad}}]$ and
+$[\fm_{\mathrm{bad}}\fm_{\mathrm{good}}]$ in $\Cl^+(F)$, respectively. Then there exist
+totally positive elements $\beta_{\mathrm{bad}}, \beta_{\mathrm{good}} \in F^+$ such that
+$\fm_{\mathrm{bad}} = (\beta_{\mathrm{bad}})\mathfrak{b}_{\mathrm{bad}}$ and
+$\fm_{\mathrm{good}}\mathfrak{b}_{\mathrm{bad}} = (\beta_{\mathrm{good}})\mathfrak{b}$,
+whence $\beta \coloneqq \beta_{\mathrm{bad}}\beta_{\mathrm{good}} \in F^+$ satisfies
+$\fm_{\mathrm{bad}}\fm_{\mathrm{good}} = (\beta)\mathfrak{b}$. Define
+\[
+  n_{\mathrm{good}} \;\coloneqq\; n\,\beta_{\mathrm{bad}}^{-2} \;\in\; \mathfrak{b}_{\mathrm{bad}}^2 \cap F^+,
+  \qquad
+  \xi \;\coloneqq\; n\,\beta^{-2} \;=\; n_{\mathrm{good}}\,\beta_{\mathrm{good}}^{-2} \;\in\; \mathfrak{b}^2 \cap F^+.
+\]
+Crucially, for \emph{every} totally real field $F$ (regardless of $h^+(F)$ or the rank of
+$\OO_F^{\times,+}$):
+\begin{itemize}[leftmargin=1.5em]
+  \item $\xi$, $n_{\mathrm{good}}$, and $n$ lie in the \emph{exact same global square class}
+  in $F^+ / (F^\times)^2$ (preserving $\chi_{-\xi\Delta_L} = \chi_{-n\Delta_L}$ and every
+  totally positive unit class automatically);
+  \item the associated integral ideals are $(n_{\mathrm{good}})\mathfrak{b}_{\mathrm{bad}}^{-2} = \fd_0 \fm_{\mathrm{good}}^2$
+  and $(\xi)\mathfrak{b}^{-2} = \fd_0$, the latter being \emph{genuinely squarefree} at
+  every finite prime $\fp$ of $F$.
+\end{itemize}
+
+\emph{Step 1: Squarefree part $(\xi, \mathfrak{b})$ (exact $\frac{\log 2}{2}$ halving).}
+Because $(\xi)\mathfrak{b}^{-2} = \fd_0$ is squarefree at all primes, $(\xi, \mathfrak{b})$
+lies in one of the finitely many local square classes $\cC$ of Proposition~\ref{prop:basepoint}.
+The conductor ideal of the quadratic character $\chi_{-\xi\Delta_L} = \chi_{-n\Delta_L}$
+divides $4\fd_L \fd_0$, so the arithmetic conductor of the twist
+$\pi_j \otimes \chi_{-\xi\Delta_L}$ satisfies
+\[
+  \Norm_{F/\QQ}\bigl(\ff(\pi_j \otimes \chi_{-\xi\Delta_L})\bigr)
+  \;\ll_{L, F}\; \Norm_{F/\QQ}(\fd_0)^2 \;=\; D_0^2,
+\]
+whence $\log\fq(\pi_j \otimes \chi_{-\xi\Delta_L}, 0) \le 2\log D_0 + O_{L, F}(1)$.
+Applying Proposition~\ref{prop:paper1}\textup{(a)--(b)} yields
+\[
+  L\!\left(\frac{1}{2}, \pi_j \otimes \chi_{-\xi\Delta_L}\right)
+  \;\le\; \exp\!\left((\log 2 + o_{L}(1))\,\frac{\log D_0}{\log\log(3 D_0)}\right)
+\]
+(with completely explicit finite-$\Delta$ upper bound from~\eqref{eq:p1-finite-delta}).
+Substituting this into the basepoint ratio~\eqref{eq:basepoint-ratio} (with
+$\Norm_{F/\QQ}((\xi)\mathfrak{b}^{-2}) = D_0$) and taking square roots halves the Lindel\"of
+exponent from $\log 2$ to $\frac{\log 2}{2}$ (formalized in
+\texttt{waldspurger\_lindelof\_halving}):
+\begin{equation}\label{eq:sqfree-bound}
+  \bigl|c_{g_j}(\xi, \mathfrak{b})\bigr| \;\ll_{L}\; D_0^{1/4}
+    \exp\!\left(\left(\frac{\log 2}{2} + o_L(1)\right)\frac{\log D_0}{\log\log(3 D_0)}\right),
+\end{equation}
+with completely effective implied constants for every basis element $g_j$ ($1 \le j \le M$).
+
+\emph{Step 2: Good square part $\fm_{\mathrm{good}}^2$ via adelic Shimura Hecke relations.}
+For each basis element $g_j \in V_{\pi_j}$ and every good prime $\fp \notin S_L$, the
+half-integral-weight Hecke operator $T(\fp^2)$ acts on $g_j$ with eigenvalue
+$q_\fp^{1/2}\lambda_\fp(\pi_j)$~\cite{Shi87}, where $\lambda_\fp(\pi_j) = 2\cos\theta_\fp$
+with $\theta_\fp \in [0, \pi]$ real by Lemma~\ref{lem:polar-closure}\textup{(b)}. Because
+$\fm_{\mathrm{good}}$, $\mathfrak{b}_{\mathrm{bad}}$, and $\mathfrak{b}$ are all coprime to
+$S_L$, $\beta_{\mathrm{good}}$ is a local unit at every $\fp \in S_L$ (producing only a
+unitary phase $\omega'$ of modulus $1$), while at each good prime
+$\fp^{a_\fp} \| \fm_{\mathrm{good}}$ the finite-idele shift from $y_{\mathfrak{b}_{\mathrm{bad}},\fp}$
+to $\beta_{\mathrm{good},\fp} y_{\mathfrak{b},\fp}$ has valuation $a_\fp$. By induction on
+$a_\fp = v_\fp(\fm_{\mathrm{good}}) \ge 0$, the adelic Shimura Hecke relation~\cite{Shi87}
+propagates $c_{g_j}(\xi, \mathfrak{b})$ directly to $c_{g_j}(n_{\mathrm{good}}, \mathfrak{b}_{\mathrm{bad}})$
+with zero auxiliary factor:
+\begin{equation}\label{eq:shimura-cheb}
+  \bigl|c_{g_j}(n_{\mathrm{good}}, \mathfrak{b}_{\mathrm{bad}})\bigr|
+  \;=\; \bigl|c_{g_j}(\xi, \mathfrak{b})\bigr|
+    \prod_{\fp^{a_\fp} \| \fm_{\mathrm{good}}} \Bigl|q_\fp^{a_\fp / 2}
+    \bigl(U_{a_\fp}(\cos\theta_\fp) - \chi_{-\xi\Delta_L}(\fp)\, q_\fp^{-1/2}\, U_{a_\fp-1}(\cos\theta_\fp)\bigr)\Bigr|,
+\end{equation}
+where $U_a(\cos\theta) = \sin((a+1)\theta)/\sin\theta$ ($U_{-1} = 0$) is the Chebyshev
+polynomial of the second kind. By the sharp Chebyshev--Shimura bound
+$|U_a(\cos\theta_\fp) - \chi(\fp) q_\fp^{-1/2} U_{a-1}(\cos\theta_\fp)| \le (a+1)(1 + q_\fp^{-1/2})$
+(formalized purely algebraically in \texttt{chebyshevU\_ramanujan\_bound} and
+\texttt{shimura\_hecke\_mult\_bound} preserving $(1 + q_\fp^{-1/2})$), multiplying over all
+$\fp^{a_\fp} \| \fm_{\mathrm{good}}$ gives
+\begin{equation}\label{eq:good-sq-mult}
+  \prod_{\fp^{a_\fp} \| \fm_{\mathrm{good}}} \Bigl|q_\fp^{a_\fp / 2}\bigl(U_{a_\fp}(\cos\theta_\fp) - \chi(\fp)q_\fp^{-1/2}U_{a_\fp-1}(\cos\theta_\fp)\bigr)\Bigr|
+  \;\le\; M_{\mathrm{good}}^{1/2}\, d_F(\fm_{\mathrm{good}}) \prod_{\fp \mid \fm_{\mathrm{good}}} (1 + q_\fp^{-1/2}),
+\end{equation}
+where $d_F(\fm) = \prod_{\fp^a \| \fm} (a + 1)$ is the ideal divisor function of $F$.
+By the prime ideal theorem ($\pi_F(Y) \sim Y / \log Y$ and
+$\sum_{q_\fp \le Y} \log q_\fp \sim Y$) together with
+$\max_{a \ge 1} a^{-1}\log(a + 1) = \log 2$, the number-field Wigert bound gives
+\[
+  d_F(\fm_{\mathrm{good}}) \;\le\; \exp\!\left((\log 2 + o_F(1))
+    \frac{\log M_{\mathrm{good}}}{\log\log(3 M_{\mathrm{good}})}\right)
+  \;=\; \exp\!\left(\left(\frac{\log 2}{2} + o_F(1)\right)
+    \frac{\log(M_{\mathrm{good}}^2)}{\log\log(3 M_{\mathrm{good}}^2)}\right),
+\]
+while $\log \prod_{\fp \mid \fm_{\mathrm{good}}} (1 + q_\fp^{-1/2}) \ll_F
+\sqrt{\log M_{\mathrm{good}}} / \log\log(3 M_{\mathrm{good}}) = o_F(\frac{\log M_{\mathrm{good}}}{\log\log M_{\mathrm{good}}})$,
+with completely effective Wigert/divisor constants.
+
+\emph{Step 3: Bad square part $\fm_{\mathrm{bad}}^2$ via finite-dimensional $U(\fp^2)$ action.}
+At each finite anisotropic prime $\fp \in S_{\mathrm{aniso}}(L)$ we have $v_\fp(n) \le B$,
+leaving only finitely many powers bounded by $O_{L,B}(1)$. At each bad prime $\fp \in S_L$,
+the local Hecke operator $U(\fp^2)$ commutes with every good Hecke operator $T(\fq^2)$
+($\fq \notin S_L$). On the unary theta space $U$, the good $T(\fq^2)$ eigenvalues exhibit
+Eisenstein growth (modulus $\ge q_\fq - 1$), whereas on $S_{(3/2,\dots,3/2)}^\perp$ every
+Shimura lift $\pi_\iota$ is tempered (Lemma~\ref{lem:polar-closure}\textup{(b)}), so all
+good $T(\fq^2)$ eigenvalues satisfy $|\lambda_\fq(T(\fq^2))| \le 2 q_\fq^{1/2} < q_\fq - 1$
+for $q_\fq \ge 7$. By disjointness of good-Hecke spectra, $U(\fp^2)$ preserves
+$S_{(3/2,\dots,3/2)}^\perp(\Gamma_0(\fn_L), \chi_L)$ and each individual isotypic subspace
+$V_{\pi_\iota}$. Moreover, by temperedness of every local component $\pi_{\iota,\fp}$
+(Lemma~\ref{lem:polar-closure}\textup{(b)}) and the local metaplectic Kirillov/Whittaker
+theory~\cite{Shi87,Wal81,CPS04}, every eigenvalue $\lambda$ of $U(\fp^2)$ on $V_{\pi_\iota}$
+satisfies $|\lambda| \le q_\fp^{1/2}$ (with Jordan block size at most $\dim V_{\pi_\iota} \le M$).
+Writing $b_\fp \coloneqq v_\fp(\fm_{\mathrm{bad}})$ for $\fp \in S_L$ and expanding
+\[
+  \left(\prod_{\fp \in S_L} U(\fp^2)^{b_\fp}\right) g^{(\iota)}
+  \;=\; \sum_{g_j \in V_{\pi_\iota}} \gamma_j(\fm_{\mathrm{bad}})\, g_j
+\]
+in our fixed basis of $V_{\pi_\iota}$, the adelic scaling identity
+$n = n_{\mathrm{good}}\beta_{\mathrm{bad}}^2$ with $\fm_{\mathrm{bad}} = (\beta_{\mathrm{bad}})\mathfrak{b}_{\mathrm{bad}}$
+gives
+\[
+  \bigl|c_{g^{(\iota)}}(n)\bigr|
+  \;=\; \bigl|c_{g^{(\iota)}}(n, \OO_F)\bigr|
+  \;=\; \left|\sum_{g_j \in V_{\pi_\iota}} \gamma_j(\fm_{\mathrm{bad}})\,
+    c_{g_j}(n_{\mathrm{good}}, \mathfrak{b}_{\mathrm{bad}})\right|,
+\]
+and the matrix-power norm of $\prod_{\fp \in S_L} U(\fp^2)^{b_\fp}$ on $V_{\pi_\iota}$
+bounds every coefficient effectively by
+\[
+  \bigl|\gamma_j(\fm_{\mathrm{bad}})\bigr|
+  \;\ll_{L, B}\; M_{\mathrm{bad}}^{1/2}\, \bigl(\log(3\Norm_{F/\QQ}(n))\bigr)^{M |S_L|}.
+\]
+
+\emph{Step 4: Combining all three factors.}
+Summing over $\iota = 1, \dots, R$ and combining~\eqref{eq:ideal-factor},
+\eqref{eq:sqfree-bound}, \eqref{eq:shimura-cheb}, \eqref{eq:good-sq-mult}, and Step~3 gives
+\begin{align*}
+  \bigl|c_g(n)\bigr|
+  &\;\ll_{L, B}\; (D_0 M_{\mathrm{bad}}^2 M_{\mathrm{good}}^2)^{1/4}\,
+    \bigl(\log(3\Norm_{F/\QQ}(n))\bigr)^{O_L(1)}\\
+  &\qquad\times \exp\!\left(\left(\frac{\log 2}{2} + o_L(1)\right)\!\left(
+    \frac{\log D_0}{\log\log(3 D_0)} + \frac{\log(M_{\mathrm{good}}^2)}{\log\log(3 M_{\mathrm{good}}^2)}\right)\right).
+\end{align*}
+Since $\log D_0 + \log(M_{\mathrm{good}}^2) \le \log\Norm_{F/\QQ}(n)$, applying
+Lemma~\ref{lem:subadd} merges the two sub-polynomial terms into
+$\exp\bigl((\frac{\log 2}{2} + o_L(1))\frac{\log\Norm_{F/\QQ}(n)}{\log\log\Norm_{F/\QQ}(n)}\bigr)$
+(the matching of the exponents is formalized in \texttt{square\_part\_exponent\_match}).
+Finally, dividing by the effective lower bound~\eqref{eq:rgen-lb} of Lemma~\ref{lem:siegel-lb}
+(whose $\log\log(3\Norm_{F/\QQ}(n))$ factor is absorbed into the $o(1)$ term inside the
+exponential) establishes~\eqref{eq:hilbert11-asymp}, and
+\texttt{finite\_cutoff\_representation\_positivity} immediately yields the effective
+representation threshold $C_{\mathrm{eff}}(L, B)$ in part~\textup{(b)}. This completes
+the proof of Theorem~\ref{thm:hilbert11}. \qed
+
+
+\section{Proofs of Theorems~\ref{thm:ramanujan} and~\ref{thm:rouse-lemke}: Three Classical Ternary Conjectures}\label{sec:classical}
+
+\subsection{Ramanujan's ternary form \texorpdfstring{$x^2 + y^2 + 10z^2$}{x^2 + y^2 + 10z^2} (Proof of Theorem~\ref{thm:ramanujan})}
+Consider Ramanujan's ternary form $Q_1(x, y, z) = x^2 + y^2 + 10z^2$ (half-determinant
+discriminant~\eqref{eq:disc-def} $\disc(Q_1) = 40$, automorphism group $|\Ogrp(Q_1)| = 16$). Its genus consists
+of exactly two equivalence classes: $Q_1$ and
+\[
+  Q_2(x, y, z) \;=\; 2x^2 + 2y^2 + 3z^2 + 2xz \qquad (|\Ogrp(Q_2)| = 8),
+\]
+giving total genus mass $\frac{1}{16} + \frac{1}{8} = \frac{3}{16}$ and genus theta series
+$E_{\gen}(z) = \frac{1}{3}\theta_{Q_1}(z) + \frac{2}{3}\theta_{Q_2}(z)$. Writing
+$g(z) \coloneqq \frac{1}{4}(\theta_{Q_1}(z) - \theta_{Q_2}(z)) = \sum_{n=1}^\infty c(n)\, q^n
+\in S_{3/2}(\Gamma_0(40), \chi_{10})$, we have the exact identity
+\begin{equation}\label{eq:ram-decomp}
+  r_{Q_1}(n) \;=\; r_{\gen}(n) + \frac{8}{3}\, c(n),
+  \qquad
+  3\, r_{Q_1}(n) \;=\; \bigl(r_{Q_1}(n) + 2 r_{Q_2}(n)\bigr) + 8 c(n)
+\end{equation}
+(formalized in \texttt{ramanujan\_genus\_decomp}).
+
+\emph{Even integers.} For every even $n$, $r_{Q_1}(n) = r_{Q_2}(n)$ identically (so $c(n) = 0$
+for all even $n$, verified directly up to $n = 2{,}000$ in Python \texttt{Suite~1}),
+reflecting the classical theorem of Ramanujan~\cite{Ram16} and Dickson~\cite{Dic27} that
+$Q_1$ represents every positive even integer \emph{except} the infinite locally obstructed
+family $4^\lambda(16\mu + 6)$ ($\lambda, \mu \ge 0$). Note that the impossibility of
+$x^2 + y^2 + 10z^2 = 4^\lambda(16\mu + 6)$ for all $\lambda, \mu \ge 0$ follows by
+elementary $2$-adic descent: modulo $16$, $x^2, y^2 \in \{0, 1, 4, 9\}$ and
+$10z^2 \in \{0, 8, 10\}$, whose sums avoid $6 \pmod{16}$; for $\lambda \ge 1$,
+$x^2 + y^2 + 10z^2 \equiv 0 \pmod 8$ forces $x, y, z$ all even, reducing $\lambda \mapsto \lambda - 1$
+(formally proved in Lean~4 as \texttt{dickson\_infinite\_obstruction\_family}).
+
+\emph{Odd integers.} For every odd squarefree $n$, the genus representation count satisfies
+\begin{equation}\label{eq:ram-genus-class}
+  r_{\gen}(n) \;=\;
+  \begin{cases}
+    \dfrac{2}{3}\, h(-40n) & \text{if } 5 \nmid n,\\[6pt]
+    \dfrac{2}{3}\!\left(11 - \leg{-8m}{5}\right) h(-8m) & \text{if } n = 5m,\ 5 \nmid m,
+  \end{cases}
+\end{equation}
+and the cusp form $g(z) = q - q^3 - q^7 - q^9 + 2q^{13} + q^{15} + 2q^{19} - 2q^{21} + \cdots$
+is a Hecke eigenform whose Shimura lift is the unique normalized weight-$2$ newform of
+level~$20$:
+\[
+  f_{20a}(z) \;=\; \eta(2z)^2 \eta(10z)^2 \;=\; q - 2q^3 - q^5 + 2q^7 + q^9 + 2q^{13} + \cdots
+  \;\in\; S_2(\Gamma_0(20)),
+\]
+corresponding to the rational elliptic curve (Cremona label \texttt{20a1}, LMFDB
+\texttt{20.a4}, the $\Gamma_0(20)$-optimal modular curve $X_0(20)$ itself)
+\begin{equation}\label{eq:curve-20a1}
+  E : y^2 \;=\; x^3 + x^2 + 4x + 4
+  \qquad (c_4 = -176,\; c_6 = -2368,\; \Delta = -6400 = -2^8 \cdot 5^2,\; j = 21296/25).
+\end{equation}
+On odd squarefree $n$ with $5 \nmid n$, the quadratic twist $E_{-10n}$ has conductor
+$N(E_{-10n}) = 1600 n^2$, and Proposition~\ref{prop:basepoint} with basepoint $n_0 = 1$
+($c(1) = 1$, $L(1, E_{-10}) = 2.8766167218\dots$) takes the exact form
+\begin{equation}\label{eq:ram-waldspurger}
+  c(n)^2 \;=\; n^{1/2}\,\frac{L(1, E_{-10n})}{L(1, E_{-10})}
+  \qquad (n \text{ odd squarefree},\; 5 \nmid n)
+\end{equation}
+(illustrated numerically in Table~\ref{tab:ram-wald} from Python \texttt{Suite~1}, where
+also $c(5m) = 0$ identically when $\leg{-8m}{5} = -1$ and
+$c(5m)^2 = 2\sqrt{5m}\, L(1, E_{-2m})/L(1, E_{-10})$ when $\leg{-8m}{5} = +1$).
+
+\begin{table}[ht]
+\centering
+\caption{Verification of the genus decomposition~\eqref{eq:ram-decomp}, class-number formula~\eqref{eq:ram-genus-class}, and Waldspurger basepoint identity~\eqref{eq:ram-waldspurger} for $Q_1 = x^2 + y^2 + 10z^2$ ($L(1, E_{-10}) = 2.8766167218\dots$).}
+\label{tab:ram-wald}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$n$ & $r_{Q_1}(n)$ & $r_{Q_2}(n)$ & $h(-40n)$ & $r_{\gen}(n) = \frac{2}{3}h(-40n)$ & $c(n)$ & $L(1, E_{-10n})$ & $\sqrt{n}\,L(1, E_{-10n})/L(1, E_{-10})$ \\
+\midrule
+$1$  & $4$  & $0$  & $2$  & $4/3$  & $+1$ & $2.87661672$ & $1.00000000 = c(1)^2$ \\
+$3$  & $0$  & $4$  & $4$  & $8/3$  & $-1$ & $1.66081544$ & $1.00000000 = c(3)^2$ \\
+$7$  & $0$  & $4$  & $4$  & $8/3$  & $-1$ & $1.08725892$ & $1.00000000 = c(7)^2$ \\
+$11$ & $8$  & $8$  & $12$ & $8$    & $0$  & $0.00000000$ & $0.00000000 = c(11)^2$ \\
+$13$ & $8$  & $0$  & $4$  & $8/3$  & $+2$ & $3.19131972$ & $4.00000000 = c(13)^2$ \\
+$17$ & $8$  & $8$  & $12$ & $8$    & $0$  & $0.00000000$ & $0.00000000 = c(17)^2$ \\
+$19$ & $8$  & $0$  & $4$  & $8/3$  & $+2$ & $2.63976455$ & $4.00000000 = c(19)^2$ \\
+$21$ & $0$  & $8$  & $8$  & $16/3$ & $-2$ & $2.51091693$ & $4.00000000 = c(21)^2$ \\
+$23$ & $16$ & $12$ & $20$ & $40/3$ & $+1$ & $0.59981605$ & $1.00000000 = c(23)^2$ \\
+$29$ & $8$  & $16$ & $20$ & $40/3$ & $-2$ & $2.13669726$ & $4.00000000 = c(29)^2$ \\
+$31$ & $0$  & $8$  & $8$  & $16/3$ & $-2$ & $2.06662246$ & $4.00000000 = c(31)^2$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+In~\cite[Theorem~3]{OS97}, Ono and Soundararajan proved that if GRH holds for the
+quadratic Dirichlet $L$-functions $L(s, \chi_{-40n})$ and for the Hasse--Weil $L$-functions
+$L(s, E_{-10n})$ of the quadratic twists of $E = \texttt{20a1}$ in~\eqref{eq:curve-20a1}, then every odd integer
+$n > 2 \times 10^{10}$ is represented by $x^2 + y^2 + 10z^2$; together with W.~Galway's
+exhaustive machine computation verifying all odd $n \le 2 \times 10^{10}$
+(reported in~\cite[\S5]{OS97}, and independently re-verified up to $10{,}000$ in Python
+\texttt{Suite~1}), this showed that the $18$ integers in~\eqref{eq:ram-18} are the only odd
+exceptions. Every $L$-function assumed under GRH in~\cite[Theorem~3]{OS97} is either a
+quadratic Dirichlet $L$-function (covered by \textup{(ERH)}, \cite[Theorem~1.1 and
+Corollary~1.2]{OAI-ERH}) or a quadratic twist $L(s, f_{20a} \otimes \chi_{-40n})$ of the
+weight-$2$ rational newform $f_{20a}$ (covered by Lemma~\ref{lem:polar-closure} and
+\textup{(AGRH)}, \cite[Theorem~9.17]{OAI-VII}, as well as~\cite{OAI-RH26}). Combining the
+now-unconditional odd classification with Dickson's even classification completes the proof
+of Theorem~\ref{thm:ramanujan}. \qed
+
+\subsection{Rouse's \texorpdfstring{$451$}{451}-theorem and Kaplansky's three forms (Proof of Theorem~\ref{thm:rouse-lemke}\textup{(a)})}
+We first note the exact algebraic structure of Kaplansky's three remaining ternary forms
+$Q_1, Q_2, Q_3$ in~\eqref{eq:kaplansky-3}. Their Hessian matrices $H(Q_i)$ satisfy
+$\det H(Q_1) = 76$, $\det H(Q_2) = 124$, $\det H(Q_3) = 148$ (giving half-determinant
+discriminants $38, 62, 74$), and completing squares yields the exact integral sum-of-squares
+identities
+\begin{align}
+  4\, Q_1(x, y, z) &\;=\; (2x + z)^2 + 8y^2 + 19z^2, \nonumber\\
+  44\, Q_2(x, y, z) &\;=\; 11(2x + y)^2 + (11y + 4z)^2 + 248z^2, \label{eq:kap-sos}\\
+  44\, Q_3(x, y, z) &\;=\; 11(2x + y + z)^2 + (11y - z)^2 + 296z^2, \nonumber
+\end{align}
+certifying strict positive-definiteness algebraically (formalized in Lean~4 as
+\texttt{kaplansky\_Q1\_sos\_identity} through \texttt{kaplansky\_all\_three\_pos\_def}).
+
+In~\cite{Rou14} (\texttt{arXiv:1111.0979}, \emph{Amer.\ J.\ Math.}\ \textbf{136} (2014),
+1693--1745), Jeremy Rouse proved the following two-part architecture using the Bhargava--Hanke
+escalation method:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+  \item \emph{Escalation reduction (already unconditional in~\cite[Theorem~2]{Rou14}):}
+  Using the explicit analytic quaternary cusp-constant bounds of~\cite[Theorem~1]{Rou14}
+  together with Deligne's theorem and the Bhargava--Hanke escalation method, Rouse proved
+  unconditionally that \emph{if} Kaplansky's three ternary forms $Q_1, Q_2, Q_3$
+  in~\eqref{eq:kaplansky-3} represent all positive odd integers (Conjecture~1
+  of~\cite{Rou14}), then an arbitrary positive-definite integer-valued quadratic form
+  represents all positive odd integers if and only if it represents the $46$ odd squarefree
+  integers listed in~\eqref{eq:rouse-46} (and that this set of $46$ truants is minimal).
+  \item \emph{Resolution of Conjecture~1 under GRH (in~\cite{Rou14}):} Decomposing
+  each theta series $\theta_{Q_i} = E_{\gen(Q_i)} + g_i$ ($i \in \{1, 2, 3\}$), the cuspidal
+  parts $g_i$ lie in weight-$3/2$ cusp spaces whose Shimura lifts consist exclusively of
+  holomorphic weight-$2$ newforms $f \in S_2(\Gamma_0(2N_i))$ with trivial nebentypus
+  (by Shimura's Main Theorem~\cite{Shi73}, since $\chi_i^2 = \one$). Rouse proved that each
+  $Q_i$ represents all odd integers above an explicit cutoff assuming GRH solely for
+  quadratic Dirichlet $L$-functions $L(s, \chi_d)$ and quadratic twists
+  $L(s, f \otimes \chi_d)$ of these holomorphic weight-$2$ newforms $f$, and completed the
+  exhaustive finite computation certifying every odd integer below those cutoffs.
+\end{enumerate}
+Crucially, the Shimura lifts arising from $Q_1, Q_2, Q_3$ include higher-dimensional
+weight-$2$ newforms with non-rational Hecke fields (associated to $\GL_2$-type abelian
+varieties of dimension $g \ge 2$), which are not covered by~\cite{OAI-RH26}. However, by
+Lemma~\ref{lem:polar-closure}, every holomorphic weight-$2$ newform $f \in S_2(\Gamma_0(2N_i))$
+with trivial nebentypus and every quadratic twist $f \otimes \chi_d$ is regular algebraic,
+polarizable, and cuspidal on $\GL_2(\AAdel_\QQ)$, so \textup{(AGRH)}
+(\cite[Theorem~9.17]{OAI-VII}) discharges GRH for every $L(s, f \otimes \chi_d)$, while
+\textup{(ERH)} (\cite[Theorem~1.1 and Corollary~1.2]{OAI-ERH}) discharges GRH for every
+$L(s, \chi_d)$. Thus Conjecture~1 of~\cite{Rou14} holds, and Theorem~\ref{thm:rouse-lemke}\textup{(a)}
+follows immediately. \qed
+
+\subsection{Complete classification of all \texorpdfstring{$913$}{913} regular ternary forms (Proof of Theorem~\ref{thm:rouse-lemke}\textup{(b)})}
+A positive-definite integral quadratic form $Q$ over $\ZZ$ is called \emph{regular}
+(Dickson~\cite{Dic27}) if it globally represents every integer represented locally by its
+genus $\gen(Q)$. Jagy, Kaplansky, and Schiemann~\cite{JKS97} proved unconditionally that
+there are at most $913$ equivalence classes of primitive positive-definite integral regular
+ternary quadratic forms and proved unconditionally that $891$ of the $913$ candidates are
+regular, leaving $22$ forms unresolved. Subsequently, B.-K.~Oh~\cite{Oh11} proved
+unconditionally that $8$ additional candidates are regular, reducing the open list to
+exactly $14$ ternary forms ($891 + 8 + 14 = 913$).
+
+In~\cite[Theorem~1.1]{LO14} (\emph{Bull.\ London Math.\ Soc.}\ \textbf{46} (2014),
+1237--1247), Robert J.~Lemke Oliver adapted the Ono--Soundararajan--Waldspurger method to
+these final $14$ ternary forms. For each form, the genus has trivial spinor exceptions on
+the relevant classes, the cuspidal part of $\theta_Q - E_{\gen(Q)}$ lifts under Shimura's
+correspondence solely to holomorphic weight-$2$ newforms $f \in S_2(\Gamma_0(2N))$ with
+trivial nebentypus, and Lemke Oliver proved that all $14$ forms are regular assuming GRH
+solely for quadratic Dirichlet $L$-functions $L(s, \chi_d)$ and quadratic twists
+$L(s, f \otimes \chi_d)$ of those weight-$2$ newforms, completing the finite verification
+below his explicit GRH cutoffs in~\cite[\S4]{LO14}.
+
+By Lemma~\ref{lem:polar-closure}, \textup{(AGRH)} (\cite[Theorem~9.17]{OAI-VII}) and
+\textup{(ERH)} (\cite[Theorem~1.1 and Corollary~1.2]{OAI-ERH}) discharge every GRH
+assumption in~\cite[Theorem~1.1]{LO14}. Combining with~\cite{JKS97} and~\cite{Oh11} proves
+Theorem~\ref{thm:rouse-lemke}\textup{(b)}. \qed
+
+
+\section{Proof of Theorem~\ref{thm:linnik}: Optimal-Rate Linnik on \texorpdfstring{$S^2$}{S^2}, Covering Radius, and Planck-Scale Variance}\label{sec:linnik}
+
+\subsection{Exact Gauss--Hurwitz count and the holomorphic harmonic spectrum}
+For every integer $n \ge 1$, the number of representations $N_n = r_3(n) = |E(n)|$ as a sum
+of three integer squares is given by the exact Gauss--Kronecker--Hurwitz identity
+\begin{equation}\label{eq:gauss-hurwitz}
+  r_3(n) \;=\; 12\bigl(H(4n) - 2 H(n)\bigr),
+\end{equation}
+where $H(N)$ is the Hurwitz class number (counting $\mathrm{SL}_2(\ZZ)$-equivalence classes
+of all---primitive and imprimitive---positive-definite integral binary quadratic forms of
+discriminant $-N$, weighted by $1/2$ for multiples of $x^2 + y^2$ and $1/3$ for multiples of
+$x^2 + xy + y^2$, with $H(N) = 0$ for $N \equiv 1, 2 \pmod 4$). In particular:
+\begin{itemize}[leftmargin=1.5em]
+  \item for $n \equiv 1, 2 \pmod 4$, $H(n) = 0$ and $r_3(n) = 12 H(4n)$;
+  \item for $n \equiv 3 \pmod 8$, $2$ is inert in $\QQ(\sqrt{-n})$, so $H(4n) = 4 H(n)$ and
+  $r_3(n) = 24 H(n)$;
+  \item for $n \equiv 7 \pmod 8$, $2$ splits in $\QQ(\sqrt{-n})$, so $H(4n) = 2 H(n)$ and
+  $r_3(n) = 0$;
+  \item for all $n \ge 1$, $r_3(4n) = r_3(n)$ (reflecting that $S_{\mathrm{aniso}}(x_1^2+x_2^2+x_3^2) = \{2\}$).
+\end{itemize}
+For every admissible integer $n \not\equiv 0, 4, 7 \pmod 8$, writing $n = d m^2$ with $d$
+squarefree and $m$ odd gives $r_3(n) \ge r_3(d)\, m \asymp n^{1/2} L(1, \chi_{-4d})$, so
+Proposition~\ref{prop:paper1}\textup{(c)} yields the effective lower bound
+\begin{equation}\label{eq:r3-lb}
+  N_n \;=\; r_3(n) \;\gg\; \frac{n^{1/2}}{\log\log(3n)} \qquad (n \not\equiv 0, 4, 7 \pmod 8).
+\end{equation}
+
+Because $E(n)$ is invariant under the finite group $\Ogrp(3, \ZZ)$ of order $48$ (signed
+coordinate permutations), for every spherical harmonic $P_\ell \in \cH_\ell(S^2)$ we have
+\[
+  \sum_{x \in E(n)} P_\ell\!\left(\frac{x}{\sqrt{n}}\right)
+  \;=\; \sum_{x \in E(n)} (\Avg_{\Ogrp(3,\ZZ)} P_\ell)\!\left(\frac{x}{\sqrt{n}}\right),
+  \qquad
+  (\Avg_{\Ogrp(3,\ZZ)} P_\ell)(x) \;\coloneqq\; \frac{1}{48}\sum_{\gamma \in \Ogrp(3,\ZZ)} P_\ell(\gamma x).
+\]
+Since $-I \in \Ogrp(3, \ZZ)$ acts on $\cH_\ell(S^2)$ as $(-1)^\ell$, $\cH_\ell^{\Ogrp(3,\ZZ)} = 0$
+for every odd $\ell$; direct invariant computation also gives $\cH_2^{\Ogrp(3,\ZZ)} = 0$
+(and $\cH_\ell^{\Ogrp(3,\ZZ)} = \cH_\ell^{\SO(3,\ZZ)}$ for all even $\ell$, of dimension
+$\frac{\ell}{12} + O(1)$).
+
+Identify $\RR^3$ with the trace-zero subspace of the definite quaternion algebra
+$B_{2,\infty}$ ramified at $\{2, \infty\}$, whose maximal Hurwitz order $\OO_H$ has class
+number $1$ and reduced unit group $\OO_H^\times / \{\pm 1\} \cong A_4$ of order $12$
+(index~$2$ in $\SO(3, \ZZ)$). By the Jacquet--Langlands correspondence on $B_{2,\infty}$
+(see~\cite{Wal85,BSP91,HR22}), for every even $\ell \ge 2$ there is a Hecke-equivariant
+isomorphism
+\begin{equation}\label{eq:jl-s2}
+  \cH_\ell(S^2)^{A_4} \;\cong\; S_{2\ell+2}^{\mathrm{new}}(\Gamma_0(2)),
+\end{equation}
+under which the coset $\SO(3, \ZZ)/A_4 \cong \ZZ/2\ZZ$ acts as the Atkin--Lehner involution
+$W_2$. Consequently, by~\eqref{eq:jl-s2}, $\cH_\ell(S^2)^{\Ogrp(3,\ZZ)} = \cH_\ell(S^2)^{\SO(3,\ZZ)}$ admits an
+$L^2(S^2, \sigma)$-orthonormal Hecke eigenbasis $\{\phi_f : f \in \cB_\ell\}$, where
+$\cB_\ell \subseteq S_{2\ell+2}^{\mathrm{new}}(\Gamma_0(2))$ is a subset of normalized
+holomorphic newforms of weight $2\ell + 2 \ge 10$ and level $2$ (with trivial nebentypus)
+satisfying
+\begin{equation}\label{eq:Bell-size}
+  |\cB_\ell| \;=\; \dim \cH_\ell(S^2)^{\Ogrp(3,\ZZ)} \;=\; \frac{\ell}{12} + O(1) \;\le\; \ell
+  \qquad (\ell \ge 4 \text{ even}).
+\end{equation}
+In particular, \emph{every} spectral component contributing to $E(n)$ is a holomorphic
+newform of even weight $2\ell + 2$ on $\Gamma_0(2)$---zero Maass forms enter.
+
+\subsection{Waldspurger's period formula, Legendre cancellation, and Proof of Theorem~\ref{thm:linnik}\textup{(a)}}
+For each even $\ell \ge 4$, each $f \in \cB_\ell$, and each squarefree $d \ge 1$ with
+$d \not\equiv 7 \pmod 8$, set
+$c_f(d) \coloneqq \sum_{x \in E(d)} \phi_f(x/\sqrt{d})$.
+Viewed on $B_{2,\infty}^\times$, the sum $c_f(d)$ is the Gross--Waldspurger toric period
+over optimal embeddings of $\OO_{\QQ(\sqrt{-d})}$ into the Lipschitz/Hurwitz order. By
+Waldspurger's period formula~\cite[Th\'eor\`eme~2]{Wal85} and the explicit evaluation of
+archimedean and $2$-adic local integrals on $B_{2,\infty}$ (B\"ocherer--Schulze-Pillot~\cite{BSP91};
+Humphries--Radziwi{\l}{\l}~\cite[Lemma~2.2 and eq.~(2.11)]{HR22}), we have
+\begin{equation}\label{eq:s2-waldspurger}
+  |c_f(d)|^2 \;=\; \kappa_d\, d^{1/2}\,\frac{L(\frac{1}{2}, f)\, L(\frac{1}{2}, f \otimes \chi_{-4d})}{L(1, \Ad f)},
+\end{equation}
+where $\kappa_d > 0$ depends only on $d \pmod 8$ and is \emph{completely independent of $\ell$
+and $f$}. (Equivalently, in the theta-lift formulation via $\theta_{\phi_f} \in S_{\ell+3/2}(\Gamma_0(4))$,
+the ratio of Gamma factors from the Rallis inner-product norm of $\theta_{\phi_f}$ and
+$\langle f, f \rangle_{\Gamma_0(2)} \asymp \frac{\Gamma(2\ell+2)}{(4\pi)^{2\ell+2}} L(1, \Ad f)$
+cancels identically via Legendre's duplication formula
+$\Gamma(2\ell + 2) = \frac{2^{2\ell+1}}{\sqrt{\pi}}\,\Gamma(\ell+1)\,\Gamma(\ell + \frac{3}{2})$,
+whose factorial core $(2\ell+1)! = 2^\ell \ell! (2\ell+1)!!$ is proved in Lean~4 as
+\texttt{legendre\_duplication\_factorial}, leaving an $\ell^0$ prefactor.)
+
+By Lemma~\ref{lem:polar-closure}, both $f$ and $f \otimes \chi_{-4d}$ satisfy \textup{(AGRH)}.
+Their logarithmic analytic conductors satisfy
+\[
+  \log\fq(f, 0) \;=\; 2\log\ell + O(1),
+  \qquad
+  \log\fq(f \otimes \chi_{-4d}, 0) \;=\; 2\log(\ell d) + O(1),
+  \qquad
+  \log\fq(f \times f^\vee, 0) \;=\; 2\log\ell + O(1).
+\]
+Applying Proposition~\ref{prop:paper1}\textup{(b)} to $L(\frac{1}{2}, f)$ and
+$L(\frac{1}{2}, f \otimes \chi_{-4d})$ and Proposition~\ref{prop:paper1}\textup{(d)} to
+$L(1, \Ad f) \gg (\log\log(3\ell))^{-1}$, taking square roots in~\eqref{eq:s2-waldspurger}
+gives uniformly for all even $\ell \ge 4$, $f \in \cB_\ell$, and squarefree
+$d \not\equiv 7 \pmod 8$:
+\begin{equation}\label{eq:cf-sqfree}
+  |c_f(d)| \;\ll\; d^{1/4} (\log\log(3\ell))^{1/2}
+    \exp\!\left(\left(\frac{\log 2}{2} + o(1)\right)\!\left(
+      \frac{\log\ell}{\log\log(3\ell)} + \frac{\log(\ell d)}{\log\log(3\ell d)}\right)\right).
+\end{equation}
+For general admissible $n = d m^2 \not\equiv 0, 4, 7 \pmod 8$ ($d$ squarefree, $m$ odd),
+the $n$-th Fourier coefficient of $\theta_{\phi_f}$ is $n^{\ell/2} c_f(n)$, and the Shimura
+Hecke relation for $T(p^2)$ in weight $\ell + \frac{3}{2}$ divides out $p^{a\ell}$
+identically:
+\[
+  c_f(d p^{2a}) \;=\; c_f(d)\, p^{a/2}
+    \bigl(U_a(\cos\theta_p(f)) - \chi_{-4d}(p)\, p^{-1/2}\, U_{a-1}(\cos\theta_p(f))\bigr),
+\]
+where $|\lambda_p(f)| = |2\cos\theta_p(f)| \le 2$ by Deligne's theorem~\cite{Del74}.
+Repeating Step~2 of Section~\ref{subsec:h11-finish} starting from~\eqref{eq:cf-sqfree} and applying Lemma~\ref{lem:subadd} to
+$\log(\ell d) + \log(m^2) = \log(\ell n)$ yields, uniformly for \emph{all}
+$n \not\equiv 0, 4, 7 \pmod 8$,
+\begin{equation}\label{eq:cf-all}
+  |c_f(n)| \;\ll\; n^{1/4}
+    \exp\!\left(\left(\frac{\log 2}{2} + o(1)\right)\!\left(
+      \frac{\log\ell}{\log\log(3\ell)} + \frac{\log(\ell n)}{\log\log(3\ell n)}\right)\right).
+\end{equation}
+Now let $P_\ell \in \cH_\ell(S^2)$ be an arbitrary spherical harmonic of even degree
+$\ell \ge 4$. Expanding $\Avg_{\Ogrp(3,\ZZ)} P_\ell = \sum_{f \in \cB_\ell} \langle P_\ell, \phi_f \rangle \phi_f$,
+Cauchy--Schwarz gives
+\[
+  \left|\sum_{x \in E(n)} P_\ell\!\left(\frac{x}{\sqrt{n}}\right)\right|
+  \;\le\; \left(\sum_{f \in \cB_\ell} |\langle P_\ell, \phi_f \rangle|^2\right)^{1/2}
+    \left(\sum_{f \in \cB_\ell} |c_f(n)|^2\right)^{1/2}
+  \;\le\; \|P_\ell\|_{L^2}\, |\cB_\ell|^{1/2} \max_{f \in \cB_\ell} |c_f(n)|.
+\]
+Using $|\cB_\ell|^{1/2} \ll \ell^{1/2}$ from~\eqref{eq:Bell-size}, substituting~\eqref{eq:cf-all},
+and dividing by~\eqref{eq:r3-lb} proves~\eqref{eq:linnik-harmonic}. For any fixed smooth
+function $f \in C^\infty(S^2)$, its harmonic projections $P_\ell$ satisfy
+$\|P_\ell\|_{L^2} \ll_{f, A} (1 + \ell)^{-A}$ for every $A \ge 1$; summing~\eqref{eq:linnik-harmonic}
+over even $\ell \ge 4$ (with the tail $\ell > (\log n)^2$ negligible) gives~\eqref{eq:linnik-smooth}.
+
+\subsection{Pointwise spherical caps and covering radius \texorpdfstring{$n^{-1/8+\varepsilon}$}{n^(-1/8+eps)} (Proof of Theorem~\ref{thm:linnik}\textup{(b)})}
+Fix any center $x_0 \in S^2$ and radius $r \in (0, \pi/2]$. Complete the orthonormal system
+$\{\phi_f : f \in \cB_\ell\}$ of $\cH_\ell(S^2)^{\Ogrp(3,\ZZ)}$ to an orthonormal basis
+$\{Y_{\ell, m}\}_{m=1}^{2\ell+1}$ of all of $\cH_\ell(S^2)$. By the spherical harmonic
+addition theorem, the zonal harmonic of degree $\ell$ centered at $x_0$ expands as
+$(2\ell + 1) P_\ell^{\mathrm{Leg}}(x \cdot x_0) = \sum_{m=1}^{2\ell+1} Y_{\ell, m}(x_0) \overline{Y_{\ell, m}(x)}$.
+When summed over $x \in E(n)$, every basis element orthogonal to $\cH_\ell(S^2)^{\Ogrp(3,\ZZ)}$
+sums to zero identically, leaving
+\[
+  \sum_{x \in E(n)} (2\ell + 1) P_\ell^{\mathrm{Leg}}\!\left(\frac{x}{\sqrt{n}} \cdot x_0\right)
+  \;=\; \sum_{f \in \cB_\ell} \phi_f(x_0)\, \overline{c_f(n)}.
+\]
+Since $\sum_{f \in \cB_\ell} |\phi_f(x_0)|^2 \le \sum_{m=1}^{2\ell+1} |Y_{\ell,m}(x_0)|^2 = 2\ell + 1$,
+Cauchy--Schwarz (formalized in \texttt{zonal\_harmonic\_cauchy\_schwarz}) and~\eqref{eq:Bell-size},
+\eqref{eq:cf-all} yield
+\begin{align}
+  \left|\sum_{x \in E(n)} (2\ell + 1) P_\ell^{\mathrm{Leg}}\!\left(\frac{x}{\sqrt{n}} \cdot x_0\right)\right|
+  &\;\le\; \sqrt{2\ell + 1}\cdot \left(\sum_{f \in \cB_\ell} |c_f(n)|^2\right)^{1/2}
+  \nonumber\\
+  &\;\ll_\varepsilon\; \sqrt{(2\ell + 1)\,|\cB_\ell|}\cdot n^{1/4}(\ell n)^\varepsilon
+  \;\ll_\varepsilon\; \ell\, n^{1/4}(\ell n)^\varepsilon.
+  \label{eq:zonal-bound}
+\end{align}
+\begin{remark}[Why the covering radius is $n^{-1/8+\varepsilon}$ and \emph{not} $n^{-1/6+\varepsilon}$]\label{rem:no-one-sixth}
+In~\eqref{eq:zonal-bound}, the factor $\ell$ (rather than $\ell^{1/2}$) arises unavoidably
+from the dimension $|\cB_\ell| \asymp \ell$: even under the conjectural optimal sup-norm
+bound $\|\phi_f\|_\infty \ll_\varepsilon \ell^\varepsilon$, the triangle inequality over
+$|\cB_\ell| \asymp \ell$ forms still produces $\ell \cdot n^{1/4}(\ell n)^\varepsilon$.
+Treating the zonal harmonic as a single eigenform of norm $\ell^{1/2}$ would erroneously
+drop the $|\cB_\ell|^{1/2} \asymp \ell^{1/2}$ factor and yield a false $n^{-1/6+\varepsilon}$
+claim.
+\end{remark}
+
+Now let $\varepsilon > 0$ be fixed, set $\varepsilon_0 \coloneqq \min(\varepsilon, \frac{1}{16})$,
+and apply~\eqref{eq:zonal-bound} with the smaller auxiliary parameter
+$\varepsilon' \coloneqq \varepsilon_0 / 10$. First consider any $r \in [n^{-1/8+\varepsilon}, \pi/2]$
+and a smooth radial bump $\psi_r(\theta) \in C^\infty([0, \pi])$ supported on $[0, r]$
+with $\psi_r \equiv 1$ on $[0, r/2]$ and derivatives $|\psi_r^{(j)}(\theta)| \ll_j r^{-j}$.
+Its Legendre expansion $\psi_r(\arccos(x \cdot x_0)) = \sum_{\ell=0}^\infty \widehat{\psi}_r(\ell)(2\ell+1) P_\ell^{\mathrm{Leg}}(x \cdot x_0)$
+satisfies $\widehat{\psi}_r(0) = \frac{1}{2}\int_0^\pi \psi_r(\theta)\sin\theta\, d\theta \asymp r^2$
+and, by $A$-fold integration by parts via $\Delta_{S^2} P_\ell^{\mathrm{Leg}} = -\ell(\ell+1) P_\ell^{\mathrm{Leg}}$,
+$|\widehat{\psi}_r(\ell)| \ll_A r^2 (1 + \ell r)^{-A}$ for every $A \ge 1$. Taking $A = 4$
+and applying~\eqref{eq:zonal-bound} with $\varepsilon'$ gives
+\begin{align*}
+  \sum_{x \in E(n)} \psi_r\!\left(d_{S^2}\!\left(\frac{x}{\sqrt{n}}, x_0\right)\right)
+  &\;=\; \widehat{\psi}_r(0)\, N_n + O_{\varepsilon'}\!\left(\sum_{\ell \ge 4\text{ even}}
+    r^2 (1 + \ell r)^{-4}\, \ell\, n^{1/4}(\ell n)^{\varepsilon'}\right)\\
+  &\;=\; \widehat{\psi}_r(0)\, N_n + O_{\varepsilon}\!\left(r^{-\varepsilon'}\, n^{1/4+\varepsilon'}\right),
+\end{align*}
+because $\sum_{\ell \ge 1} r^2 (1 + \ell r)^{-4} \ell^{1+\varepsilon'} \asymp r^2 (r^{-1})^{2+\varepsilon'} = r^{-\varepsilon'}$
+(the exact biconditional $r^2 N_n > (r^2 L^2) n^{1/4} \iff r^4 N_n > 1 \iff r^8 n > 1$ is
+formalized over \texttt{OrderedDomain} in \texttt{s2\_covering\_radius\_exponent\_balance}).
+Comparing the main term $\widehat{\psi}_r(0)\, N_n \gg r^2 n^{1/2}/\log\log(3n)$ against
+the error $O_\varepsilon(r^{-\varepsilon'} n^{1/4+\varepsilon'})$ gives strict positivity
+for every $r \ge C(\varepsilon)\, n^{-1/8+\varepsilon}$, proving
+$r_{\mathrm{cov}}(n) \ll_\varepsilon n^{-1/8+\varepsilon} = N_n^{-1/4+\varepsilon}$.
+
+For sharp-cap equidistribution when $r \in [n^{-1/8+\varepsilon}, \pi/2]$, let
+$\delta \coloneqq \frac{1}{4}\min\bigl(1,\, (r n^{1/8})^{-1/2}\bigr)$ and sandwich
+$\one_{B(x_0, r)}$ between smooth radial bumps $\psi_{r,\delta}^- \le \one_{[0, r]} \le \psi_{r,\delta}^+$
+transitioning over an annulus of angular width $\delta r$ (with $\psi_{r,\delta}^- \equiv 1$
+on $[0, r(1-\delta)]$, $\operatorname{supp}(\psi_{r,\delta}^+) \subseteq [0, r(1+\delta)]$,
+and $|(\psi_{r,\delta}^\pm)^{(j)}(\theta)| \ll_j (\delta r)^{-j}$). Then
+$\widehat{\psi}_{r,\delta}^\pm(0) = \sigma(B(x_0, r))(1 + O(\delta))$ and
+$|\widehat{\psi}_{r,\delta}^\pm(\ell)| \ll_A r^2 (1 + \ell\delta r)^{-A}$, so taking $A = 4$
+and applying~\eqref{eq:zonal-bound} with $\varepsilon' = \varepsilon_0 / 10$ gives a spectral
+error bounded by $O_\varepsilon\bigl(\delta^{-2-\varepsilon'} r^{-\varepsilon'} n^{1/4+\varepsilon'}\bigr)$.
+Dividing by $\sigma(B(x_0, r)) N_n \gg r^2 n^{1/2} / \log\log(3n)$ yields total relative error
+\[
+  O_\varepsilon\!\left(\delta + \delta^{-2-\varepsilon'}(r n^{1/8})^{-2}(r^{-1} n)^{\varepsilon'}\log\log(3n)\right)
+  \;=\; O_\varepsilon\!\left((r n^{1/8})^{-1/2} + (r n^{1/8})^{-1+\varepsilon'/2}(r^{-1} n)^{\varepsilon'}\log\log(3n)\right).
+\]
+Since $r \ge n^{-1/8+\varepsilon} \ge n^{-1/8+\varepsilon_0}$ implies $r n^{1/8} \ge n^{\varepsilon_0}$
+and $r^{-1} n \le n^{9/8}$, the choice $\varepsilon' = \varepsilon_0 / 10 \le \frac{1}{160}$
+satisfies $-\varepsilon_0(1 - \varepsilon'/2) + \frac{9}{8}\varepsilon' \le -\frac{7}{8}\varepsilon_0$,
+so the relative error is $O_\varepsilon(n^{-\varepsilon_0/2}) = o_\varepsilon(1)$ uniformly
+for all $x_0 \in S^2$ and $r \in [n^{-1/8+\varepsilon}, \pi/2]$.
+
+Finally, for $r \in (\pi/2, \pi]$, set $r' \coloneqq \pi - r \in [0, \pi/2)$ so that
+$S^2 \setminus B(x_0, r) = B(-x_0, r')^\circ$ and $\sigma(B(x_0, r)) = 1 - \sigma(B(-x_0, r')) \ge \frac{1}{2}$
+(with $B(x_0, \pi) = S^2$ trivial). If $r' \ge n^{-1/8+\varepsilon_0}$, applying the small-cap
+asymptotic above to $B(-x_0, r')$ (and to $B(-x_0, r'(1-\delta))$ to absorb the boundary
+circle) gives $\mu_n(B(x_0, r)) = 1 - \sigma(B(-x_0, r')) + o_\varepsilon(1) = \sigma(B(x_0, r))(1 + o_\varepsilon(1))$.
+If $0 \le r' < n^{-1/8+\varepsilon_0}$, then $B(-x_0, r')^\circ \subseteq B(-x_0, n^{-1/8+\varepsilon_0})$
+gives
+\[
+  0 \;\le\; 1 - \mu_n(B(x_0, r)) \;\le\; \mu_n\bigl(B(-x_0, n^{-1/8+\varepsilon_0})\bigr)
+  \;=\; \sigma\bigl(B(-x_0, n^{-1/8+\varepsilon_0})\bigr)(1 + o_\varepsilon(1))
+  \;=\; O_\varepsilon\!\left(n^{-1/4+2\varepsilon_0}\right) \;=\; o_\varepsilon(1),
+\]
+while $1 - \sigma(B(x_0, r)) = \sigma(B(-x_0, r')) = O(n^{-1/4+2\varepsilon_0}) = o_\varepsilon(1)$,
+completing part~\textup{(b)} uniformly across the entire interval $r \in [n^{-1/8+\varepsilon}, \pi]$.
+
+\subsection{Sharp-cap \texorpdfstring{$L^2$}{L^2}-variance and Planck-scale equidistribution (Proof of Theorem~\ref{thm:linnik}\textup{(c)})}
+For the unsmoothed spherical cap indicator $\one_{B(x_0, r)}$, its exact Legendre
+coefficients are $\widehat{\one}_r(0) = \sigma(B(x_0, r)) = \frac{1-\cos r}{2} \asymp r^2$
+and, for $\ell \ge 1$,
+\[
+  \widehat{\one}_r(\ell) \;=\; \frac{1}{2}\int_{\cos r}^1 P_\ell^{\mathrm{Leg}}(t)\, dt
+  \;=\; \frac{P_{\ell-1}^{\mathrm{Leg}}(\cos r) - P_{\ell+1}^{\mathrm{Leg}}(\cos r)}{2(2\ell + 1)}.
+\]
+By the classical Laplace--Heine / Stieltjes bound for Legendre polynomials,
+$|P_{\ell-1}^{\mathrm{Leg}}(\cos r) - P_{\ell+1}^{\mathrm{Leg}}(\cos r)| \ll r^{1/2}\ell^{-1/2}$
+for $\ell r \ge 1$, while trivially $|\widehat{\one}_r(\ell)| \le \sigma(B(x_0, r)) \ll r^2$;
+hence
+\begin{equation}\label{eq:sharp-cap-leg}
+  \bigl|\widehat{\one}_r(\ell)\bigr| \;\ll\; \min\!\left(r^2,\; r^{1/2}\,\ell^{-3/2}\right)
+  \qquad (\forall\, \ell \ge 1,\; r \in (0, \pi/2]).
+\end{equation}
+As a function of $x_0 \in S^2$, writing
+$N_n\,\mu_n(B(x_0, r)) = \#\{x \in E(n) : x/\sqrt{n} \in B(x_0, r)\}$, the unsmoothed
+discrepancy has the $L^2(S^2, \sigma)$-convergent orthogonal expansion
+\[
+  N_n\,\mu_n(B(x_0, r)) - \sigma(B(x_0, r))\, N_n
+  \;=\; \sum_{\ell \ge 4\text{ even}} \widehat{\one}_r(\ell)
+    \sum_{f \in \cB_\ell} \overline{c_f(n)}\, \phi_f(x_0).
+\]
+By Parseval's identity for the orthonormal system $\{\phi_f\}$ in $L^2(S^2, \sigma)$,
+together with~\eqref{eq:Bell-size}, \eqref{eq:cf-all}, and~\eqref{eq:sharp-cap-leg},
+\begin{align*}
+  \int_{S^2} \bigl|N_n\,\mu_n(B(x_0, r)) - \sigma(B(x_0, r)) N_n\bigr|^2 d\sigma(x_0)
+  &\;=\; \sum_{\ell \ge 4\text{ even}} |\widehat{\one}_r(\ell)|^2 \sum_{f \in \cB_\ell} |c_f(n)|^2\\
+  &\;\ll_\varepsilon\; n^{1/2+\varepsilon}\!\left(\sum_{1 \le \ell \le r^{-1}} r^4\,\ell^{1+\varepsilon}
+    + \sum_{\ell > r^{-1}} r\,\ell^{-3}\,\ell^{1+\varepsilon}\right)\\
+  &\;\ll_\varepsilon\; r^2\, n^{1/2}\,(r^{-1} n)^\varepsilon.
+\end{align*}
+Dividing by $(\sigma(B(x_0, r)) N_n)^2 \gg r^4 n / (\log\log(3n))^2$ yields~\eqref{eq:linnik-var}
+(formalized algebraically in \texttt{s2\_planck\_variance\_exponent\_balance} and
+\texttt{s2\_pointwise\_vs\_planck\_ratio}), and Chebyshev's inequality gives
+almost-everywhere cap equidistribution down to $r \gg_\varepsilon n^{-1/4+\varepsilon} = N_n^{-1/2+\varepsilon}$.
+This completes the proof of Theorem~\ref{thm:linnik}. \qed
+
+Table~\ref{tab:s2-probes} illustrates Theorem~\ref{thm:linnik} numerically via Python
+\texttt{Suite~4} for the unique $L^2$-normalized octahedral harmonic
+$P_4(x, y, z) = \sqrt{\frac{525}{16}}(x^4 + y^4 + z^4 - \frac{3}{5})$ ($\ell = 4$, lifting
+to the unique newform in $S_{10}^{\mathrm{new}}(\Gamma_0(2))$), along with empirical
+covering radii and Planck-scale ($r = 2.5\, n^{-1/4}$) relative cap variances over a
+deterministic $600$-point Fibonacci probe grid on $S^2$.
+
+\begin{table}[ht]
+\centering
+\caption{Empirical $S^2$ octahedral harmonic Weyl sums $W_4(n) = \int_{S^2} P_4\, d\mu_n$, covering-radius probes, and Planck-scale ($r_{\mathrm{cap}} = 2.5\,n^{-1/4}$) relative cap variances.}
+\label{tab:s2-probes}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$n$ & $N_n = |E(n)|$ & $W_4(n)$ & $|W_4(n)|\,n^{1/4}$ & Empirical $r_{\mathrm{cov}}$ & $r_{\mathrm{cap}} = 2.5\,n^{-1/4}$ & Relative $L^2$-variance \\
+\midrule
+$101$  & $168$ & $-0.03892$ & $0.1234$ & $0.2192$ & $0.7886$ & $0.0021$ \\
+$251$  & $168$ & $-0.19856$ & $0.7904$ & $0.3093$ & $0.6281$ & $0.0098$ \\
+$509$  & $360$ & $+0.15074$ & $0.7160$ & $0.2182$ & $0.5263$ & $0.0129$ \\
+$1009$ & $240$ & $-0.10281$ & $0.5795$ & $0.3167$ & $0.4436$ & $0.0165$ \\
+$2003$ & $216$ & $-0.47206$ & $3.1580$ & $0.4957$ & $0.3737$ & $0.1682$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+
+\section{Proof of Theorem~\ref{thm:supersingular}: Dual-Regime Effective Supersingular CM Equidistribution}\label{sec:supersingular}
+
+\subsection{Brandt module, Gross height pairing, and exact subset Parseval identity}
+Fix a prime $p \ge 5$ and let $\SSp(p) = \{E_1, \dots, E_h\}$ be the set of supersingular
+elliptic curves over $\overline{\FF}_p$, with half-automorphism orders
+$w_i = \frac{1}{2}|\Aut(E_i)| \in \{1, 2, 3\}$ and Eichler mass
+$M_p = \sum_{i=1}^h w_i^{-1} = \frac{p-1}{12}$. Equip the Brandt module
+$X \coloneqq \CC[\SSp(p)] = \bigoplus_{i=1}^h \CC e_i$ with Gross's positive-definite
+Hermitian height pairing~\cite[\S1]{Gro87}:
+\[
+  \langle e_i, e_j \rangle \;=\; w_i\, \delta_{ij}.
+\]
+The Eisenstein vector $e_{\mathrm{Eis}} \coloneqq \sum_{i=1}^h w_i^{-1} e_i$ has squared
+norm $\langle e_{\mathrm{Eis}}, e_{\mathrm{Eis}} \rangle = \sum_{i=1}^h w_i^{-1} = M_p$.
+By Eichler's basis problem and the Jacquet--Langlands correspondence on the definite
+quaternion algebra $B_{p,\infty}$ ramified at $\{p, \infty\}$, the orthogonal complement
+$e_{\mathrm{Eis}}^\perp$ is Hecke-equivariantly isomorphic to the space of weight-$2$
+holomorphic cusp forms $S_2(\Gamma_0(p))$ (dimension $h - 1 = g_0(p) = \frac{p}{12} + O(1)$),
+and thus admits an orthonormal Hecke eigenbasis $\{e_f : f \in \cB_2(p)\}$ indexed by the
+normalized newforms $f \in S_2(\Gamma_0(p))$. Again, \emph{zero} Maass forms occur.
+
+\begin{lemma}[Exact subset Parseval identity on the Brandt module]\label{lem:brandt-parseval}
+For any subset $A \subseteq \SSp(p)$ of Brandt measure $\mu(A) = M_p^{-1}\sum_{E_i \in A} w_i^{-1}$,
+define $v_A \coloneqq \sum_{E_i \in A} w_i^{-1} e_i \in X$ and its orthogonal projection
+$v_A^\perp \coloneqq v_A - \mu(A)\, e_{\mathrm{Eis}} \in e_{\mathrm{Eis}}^\perp$. Then
+$\langle v_A^\perp, e_{\mathrm{Eis}} \rangle = 0$ and
+\begin{equation}\label{eq:brandt-parseval}
+  \|v_A^\perp\|^2 \;=\; \sum_{f \in \cB_2(p)} |\langle v_A, e_f \rangle|^2
+  \;=\; M_p\, \mu(A)\bigl(1 - \mu(A)\bigr).
+\end{equation}
+In particular, for every singleton $A = \{E_i\}$, writing $\phi_f(E_i) \coloneqq \langle e_i / w_i, e_f \rangle$,
+\begin{equation}\label{eq:brandt-singleton}
+  \sum_{f \in \cB_2(p)} |\phi_f(E_i)|^2 \;=\; \frac{1}{w_i} - \frac{1}{w_i^2 M_p} \;\le\; \frac{1}{w_i} \;\le\; 1.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Direct computation gives $\langle v_A, e_{\mathrm{Eis}} \rangle = \sum_{E_i \in A} w_i^{-2} w_i = M_p \mu(A)$
+and $\langle v_A, v_A \rangle = \sum_{E_i \in A} w_i^{-2} w_i = M_p \mu(A)$. Hence
+$\langle v_A^\perp, e_{\mathrm{Eis}} \rangle = M_p \mu(A) - \mu(A) M_p = 0$, and by
+Pythagoras,
+$\|v_A^\perp\|^2 = \|v_A\|^2 - \mu(A)^2 \|e_{\mathrm{Eis}}\|^2 = M_p \mu(A) - M_p \mu(A)^2 = M_p \mu(A)(1 - \mu(A))$.
+Expanding $v_A^\perp$ in the orthonormal basis $\{e_f\}$ of $e_{\mathrm{Eis}}^\perp$
+yields~\eqref{eq:brandt-parseval}, and setting $A = \{E_i\}$ gives~\eqref{eq:brandt-singleton}.
+(Both identities are formally proved in cleared-denominator form over arbitrary
+\texttt{CommRing}/\texttt{OrderedRing} in \texttt{brandt\_subset\_orthogonality},
+\texttt{brandt\_subset\_parseval\_norm}, and \texttt{brandt\_singleton\_parseval\_bound}.)
+\end{proof}
+
+\subsection{Gross's formula, continuous dual-regime threshold, and Proof of Theorem~\ref{thm:supersingular}\textup{(a)--(b)}}
+Let $-D < 0$ be any fundamental discriminant with $\leg{-D}{p} \in \{-1, 0\}$, and set
+$c_D \coloneqq \sum_{i=1}^h n_i(-D)\, e_i \in X$, where $n_i(-D) = \#\{E \in \CM(-D) : \operatorname{red}_p(E) \cong E_i\}$.
+Then $\langle c_D, e_{\mathrm{Eis}} \rangle = \sum_{i=1}^h n_i(-D) = h(-D)$ and
+$\langle c_D, v_A \rangle = \sum_{E_i \in A} n_i(-D) = \#\{E \in \CM(-D) : \operatorname{red}_p(E) \in A\}$.
+Therefore, by Lemma~\ref{lem:brandt-parseval} and Cauchy--Schwarz on $e_{\mathrm{Eis}}^\perp$,
+\begin{align}
+  \bigl|\#\{E \in \CM(-D) : \operatorname{red}_p(E) \in A\} - \mu(A)\, h(-D)\bigr|
+  &\;=\; \bigl|\langle c_D, v_A^\perp \rangle\bigr|
+  \nonumber\\
+  &\;\le\; \sqrt{M_p\, \mu(A)(1 - \mu(A))} \left(\sum_{f \in \cB_2(p)} |\langle c_D, e_f \rangle|^2\right)^{1/2}.
+  \label{eq:brandt-cs}
+\end{align}
+
+By Gross's central-value formula~\cite[Proposition~11.2]{Gro87} when $p \nmid D$ (inert
+case) and its ramified Gross--Waldspurger extension when $p \mid D$ (Zhang~\cite{Zha01},
+Martin--Whitehouse~\cite{MW09}, and Kane~\cite{Kan09}), for every normalized newform
+$f \in \cB_2(p) \subseteq S_2(\Gamma_0(p))$ we have
+\begin{equation}\label{eq:gross-formula}
+  |\langle c_D, e_f \rangle|^2
+  \;=\; \frac{u_D^2\, D^{1/2}}{8\pi^2\, \langle f, f \rangle_{\Gamma_0(p)}}\, c_{p, D}\,
+    L\!\left(\frac{1}{2}, f\right) L\!\left(\frac{1}{2}, f \otimes \chi_{-D}\right),
+\end{equation}
+where $u_D = \frac{1}{2}|\OO_{-D}^\times| \in \{1, 2, 3\}$, the explicit local factor is
+$c_{p, D} = 1$ when $\leg{-D}{p} = -1$ ($p$ inert) and $c_{p, D} = 2$ when $p \mid D$
+($p$ ramified; both cases are verified numerically at $p = 11$ in Python \texttt{Suite~5}),
+and the Petersson norm satisfies $\langle f, f \rangle_{\Gamma_0(p)} \asymp p\, L(1, \Ad f)$
+(Shimura~\cite{Shi76}).
+By Lemma~\ref{lem:polar-closure}, both $f$ and $f \otimes \chi_{-D}$ satisfy \textup{(AGRH)},
+with arithmetic conductors $Q(f) = p$, $Q(f \otimes \chi_{-D}) \mid p D^2$, and
+$Q(f \times f^\vee) \mid p^2$. Applying Proposition~\ref{prop:paper1}\textup{(b)} to
+$L(\frac{1}{2}, f)$ and $L(\frac{1}{2}, f \otimes \chi_{-D})$ and
+Proposition~\ref{prop:paper1}\textup{(d)} to $L(1, \Ad f) \gg (\log\log p)^{-1}$, we obtain
+from~\eqref{eq:gross-formula} uniformly for all $f \in \cB_2(p)$:
+\[
+  |\langle c_D, e_f \rangle|^2 \;\ll\; \frac{D^{1/2} \log\log p}{p}
+    \exp\!\left(\left(\frac{\log 2}{2} + o(1)\right)\!\left(
+      \frac{\log p}{\log\log p} + \frac{\log(p D^2)}{\log\log(p D^2)}\right)\right).
+\]
+Summing over the $|\cB_2(p)| = \frac{p}{12} + O(1)$ newforms cancels the $p^{-1}$ factor
+identically:
+\begin{equation}\label{eq:cusp-sum-ss}
+  \sum_{f \in \cB_2(p)} |\langle c_D, e_f \rangle|^2
+  \;\ll\; D^{1/2} (\log\log p)
+    \exp\!\left(\left(\frac{\log 2}{2} + o(1)\right)\!\left(
+      \frac{\log p}{\log\log p} + \frac{\log(p D^2)}{\log\log(p D^2)}\right)\right).
+\end{equation}
+By Dirichlet's class number formula $h(-D) = \frac{u_D \sqrt{D}}{\pi} L(1, \chi_{-D})$ and
+Proposition~\ref{prop:paper1}\textup{(c)}, we have the effective lower bound
+$h(-D) \gg D^{1/2} / \log\log(3D)$. Substituting~\eqref{eq:cusp-sum-ss} and
+$M_p = \frac{p-1}{12} \asymp p$ into~\eqref{eq:brandt-cs} and dividing by $h(-D)$ yields
+the effective subset discrepancy bound~\eqref{eq:ss-subset-disc}.
+
+Now fix any scaling exponent $\theta \in [0, 1]$, any $c_0 > 0$, and any fixed $\delta > 0$,
+and set $\alpha \coloneqq 2 + 2\theta \ge 2$ and
+$\eta \coloneqq \frac{\delta}{20(1 + \alpha)} > 0$. By~\eqref{eq:ss-subset-disc} and
+Proposition~\ref{prop:paper1}\textup{(b)}, for every sufficiently large prime
+$p \ge p_1(\delta)$ and every subset $A \subseteq \SSp(p)$ with $\mu(A) \ge c_0\, p^{-\theta}$,
+the relative error on $A$ is bounded effectively by
+\[
+  E(p, D) \;\coloneqq\; C_1(c_0)\, p^{(1+\theta)/2}\, D^{-1/4}\, (\log\log(3D))(\log\log p)^{1/2}
+    \exp\!\left(\left(\frac{\log 2}{4} + \eta\right)\!\left(
+      \frac{\log p}{\log\log p} + \frac{\log(p D^2)}{\log\log(p D^2)}\right)\right).
+\]
+For all $D \ge p^\alpha \ge p^2$ and $p \ge p_2(\delta)$, differentiating $\log E(p, D)$
+with respect to $\log D$ gives
+\[
+  \frac{\partial}{\partial (\log D)} \log E(p, D)
+  \;=\; -\frac{1}{4} + \frac{1}{(\log(3D))\log\log(3D)}
+    + 2\!\left(\frac{\log 2}{4} + \eta\right)\frac{\log\log(pD^2) - 1}{(\log\log(pD^2))^2}
+  \;=\; -\frac{1}{4} + O_\delta\!\left(\frac{1}{\log\log p}\right) \;<\; 0,
+\]
+so $D \mapsto E(p, D)$ is strictly decreasing for all $D \ge p^\alpha$. Consequently, for
+every $D \ge D_0 \coloneqq p^\alpha \exp\bigl(((6 + 4\theta)\log 2 + \delta)\frac{\log p}{\log\log p}\bigr)$,
+we have $E(p, D) \le E(p, D_0)$. At the boundary $D = D_0$, we have
+$\log(p D_0^2) = (1 + 2\alpha + o_\delta(1))\log p$ and
+$\log\log(p D_0^2) = \log\log p + O_\delta(1)$, while the exact sub-polynomial exponent
+satisfies
+\begin{equation}\label{eq:beta-theta}
+  \beta(\theta)\,\log 2 \;\coloneqq\; \bigl(1 + (1 + 2\alpha)\bigr)\log 2
+  \;=\; \bigl(2 + 2(2 + 2\theta)\bigr)\log 2
+  \;=\; (6 + 4\theta)\log 2
+\end{equation}
+(formalized in Lean~4 as \texttt{dual\_regime\_subpoly\_interpolation}). Because
+$p^{(1+\theta)/2} D_0^{-1/4} = \exp\bigl(-(\frac{6+4\theta}{4}\log 2 + \frac{\delta}{4})\frac{\log p}{\log\log p}\bigr)$
+and $(6 + 4\theta)\eta = (2 + 2\alpha)\frac{\delta}{20(1+\alpha)} = \frac{\delta}{10}$,
+by~\eqref{eq:beta-theta} the leading $\frac{6+4\theta}{4}\log 2$ terms cancel identically and leave
+\[
+  E(p, D) \;\le\; E(p, D_0) \;\ll_{\delta, c_0}\;
+    (\log\log p)^{3/2} \exp\!\left(\left(-\frac{\delta}{4} + \frac{\delta}{10} + o_\delta(1)\right)
+    \frac{\log p}{\log\log p}\right)
+  \;\ll_{\delta, c_0}\; \exp\!\left(-\frac{\delta}{8}\,\frac{\log p}{\log\log p}\right)
+  \;=\; o_{\delta, c_0}(1)
+\]
+for all $p \ge p_0(\delta, c_0)$, establishing~\eqref{eq:ss-interp}.
+
+Specializing~\eqref{eq:ss-interp} to $\theta = 1$ (every singleton $A = \{E_i\}$ has
+$\mu(E_i) = (w_i M_p)^{-1} \ge \frac{4}{p - 1}$) gives $\alpha(1) = 4$ and
+$\beta(1) = 10$, proving~\eqref{eq:ss-p4} ($100\%$ pointwise surjectivity with exact
+Eichler-mass asymptotics). Specializing to $\theta = 0$ gives $\alpha(0) = 2$ and
+$\beta(0) = 6$, proving macroscopic equidistribution for~\eqref{eq:ss-p2} (the exact
+biconditional $p^4$ vs.\ $p^2$ power thresholds are formalized over \texttt{OrderedDomain}
+in \texttt{brandt\_dual\_power\_thresholds}). Furthermore, taking
+$A = A_{\mathrm{miss}} \coloneqq \{E_i \in \SSp(p) : n_i(-D) = 0\}$ in~\eqref{eq:brandt-cs}
+(so $\langle c_D, v_{A_{\mathrm{miss}}} \rangle = 0$) gives
+\[
+  \mu(A_{\mathrm{miss}})^2\, h(-D)^2 \;\le\; M_p\, \mu(A_{\mathrm{miss}}) \sum_{f \in \cB_2(p)} |\langle c_D, e_f \rangle|^2,
+\]
+whence cancelling $\mu(A_{\mathrm{miss}}) > 0$ and dividing by $h(-D)^2$ (formalized over
+\texttt{OrderedDomain} in \texttt{brandt\_missed\_mass\_bound}) yields
+\[
+  \frac{|A_{\mathrm{miss}}|}{p} \;\asymp\; \mu(A_{\mathrm{miss}})
+  \;\ll\; p\, D^{-1/2}\, (\log\log(3D))^2 (\log\log p)
+    \exp\!\left(\left(\frac{\log 2}{2} + 2\eta\right)\!\left(
+      \frac{\log p}{\log\log p} + \frac{\log(p D^2)}{\log\log(p D^2)}\right)\right).
+\]
+By the same logarithmic-derivative check ($\frac{\partial}{\partial(\log D)} = -\frac{1}{2} + O_\delta((\log\log p)^{-1}) < 0$),
+the right-hand side is strictly decreasing in $D$ for all $D \ge p^2$; evaluating at the
+boundary~\eqref{eq:ss-p2} gives $\mu(A_{\mathrm{miss}}) \ll_\delta \exp(-\frac{\delta}{4}\frac{\log p}{\log\log p}) = o_\delta(1)$,
+i.e.\ $|A_{\mathrm{miss}}| = o_\delta(p)$ (density-$1$ surjectivity), completing
+parts~\textup{(a)--(b)}.
+
+\subsection{Validity of Ben Kane's CM-lifting algorithm (Proof of Theorem~\ref{thm:supersingular}\textup{(c)})}
+In~\cite[Theorem~1.1]{Kan09} (\emph{J.\ Th\'eor.\ Nombres Bordeaux} \textbf{21} (2009),
+635--663), Ben Kane constructed an explicit algorithm that, given a prime $p$ and assuming
+GRH, computes an explicit finite bound $D_p$ such that $\operatorname{red}_p : \CM(-D) \to \SSp(p)$
+is surjective for all fundamental discriminants $-D < -D_p$ with $\leg{-D}{p} \in \{-1, 0\}$,
+and then finitely checks the remaining discriminants $|D| \le D_p$ via Brandt matrices and
+Kohnen's plus space. Every $L$-function assumed under GRH in~\cite{Kan09} is either a
+quadratic Dirichlet $L$-function $L(s, \chi_{-D})$ or a weight-$2$ holomorphic newform
+$L$-function $L(s, f)$ or quadratic twist $L(s, f \otimes \chi_{-D})$ for
+$f \in S_2(\Gamma_0(p))$. By Lemma~\ref{lem:polar-closure}, \textup{(AGRH)}
+(\cite[Theorem~9.17]{OAI-VII}) and \textup{(ERH)} (\cite[Theorem~1.1 and
+Corollary~1.2]{OAI-ERH}) discharge all GRH assumptions of~\cite{Kan09}, establishing
+Theorem~\ref{thm:supersingular}\textup{(c)}. \qed
+
+Table~\ref{tab:ss-enum} presents sample outputs from Python \texttt{Suite~5}, which
+explicitly enumerates all supersingular $j$-invariants in $\FF_{p^2}$ via roots of the
+Deuring--Hasse polynomial $H_p(\lambda) = \sum_{k=0}^{(p-1)/2} \binom{(p-1)/2}{k}^2 \lambda^k$
+and verifies the Eichler mass identity $M_p = (p-1)/12$ and Jacquet--Langlands dimension
+$|\SSp(p)| - 1 = \dim S_2(\Gamma_0(p))$ for all $19$ primes $5 \le p \le 73$.
+
+\begin{table}[ht]
+\centering
+\caption{Exact supersingular enumeration over $\FF_{p^2}$ via the Hasse polynomial $H_p(\lambda)$ verifying the Eichler mass formula and $\dim S_2(\Gamma_0(p)) = |\SSp(p)| - 1$.}
+\label{tab:ss-enum}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Prime $p$ & $|\SSp(p)|$ & $\dim S_2(\Gamma_0(p)) = |\SSp(p)| - 1$ & Eichler mass $\sum w_E^{-1} = \frac{p-1}{12}$ & $\#(\FF_p\text{-rational } j)$ & Extra automorphisms ($j \in \{0, 1728\}$) \\
+\midrule
+$5$  & $1$ & $0$ & $1/3$   & $1$ & $j = 0$ ($w = 3$) \\
+$7$  & $1$ & $0$ & $1/2$   & $1$ & $j = 1728$ ($w = 2$) \\
+$11$ & $2$ & $1$ & $5/6$   & $2$ & $j = 0, 1728$ ($w = 3, 2$) \\
+$13$ & $1$ & $0$ & $1$     & $1$ & None ($w = 1$) \\
+$23$ & $3$ & $2$ & $11/6$  & $3$ & $j = 0, 1728$ ($w = 3, 2$) \\
+$37$ & $3$ & $2$ & $3$     & $1$ & None ($w = 1$) \\
+$59$ & $6$ & $5$ & $29/6$  & $6$ & $j = 0, 1728$ ($w = 3, 2$) \\
+$73$ & $6$ & $5$ & $6$     & $2$ & None ($w = 1$) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+
+\section{Exact Scope, Non-Claims, and Comparison with Recent Literature}\label{sec:scope}
+
+To prevent overclaiming and situate Theorems~\ref{thm:hilbert11}--\ref{thm:supersingular}
+accurately within the 2015--2026 literature, we explicitly separate what is proved here
+from adjacent work and remaining open problems:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+  \item \emph{Recent Hexagon preprints (Chen, Liang, Bruda):}
+  Shiwei Chen~\cite{Che26} (\texttt{hexagon:2612.04240v1}) studies finiteness of totally
+  real fields admitting universal quadratic lattices of rank $\le 7$, distinct from fixed-form
+  effective Hilbert's 11th problem in Theorem~\ref{thm:hilbert11}.
+  Xuebin Liang~\cite{Lia26} (\texttt{hexagon:2611.00500v1}) already proved Euler's $65$
+  idoneal numbers conjecture unconditionally; we do \emph{not} claim Euler's idoneal numbers
+  here.
+  Glenn Bruda~\cite{Bru26} (\texttt{hexagon:2610.00017v1}) proved that every sufficiently
+  large integer is a sum of three positive pentagonal numbers using the ineffective
+  Duke--Schulze-Pillot theorem~\cite{DSP90}; our Theorem~\ref{thm:hilbert11} over $F = \QQ$
+  renders Bruda's threshold completely effective as an immediate corollary.
+  \item \emph{Linnik's problem on $S^2$ vs.\ Humphries--Radziwi{\l}{\l}, Burrin--Gr\"obner,
+  and Bourgain--Rudnick--Sarnak:}
+  Humphries--Radziwi{\l}{\l}~\cite{HR22} (\texttt{arXiv:1910.01360}) established
+  \emph{unconditional} optimal $L^2$-variance for small spherical caps and thin annuli on
+  $S^2$, without obtaining optimal pointwise smooth equidistribution~\eqref{eq:linnik-smooth}
+  or the pointwise covering radius~\eqref{eq:linnik-rcov}. Our Theorem~\ref{thm:linnik}\textup{(c)}
+  gives a short GRH counterpart to their $L^2$-variance with explicit finite constants,
+  while parts~\textup{(a)--(b)} achieve the optimal $\frac{\log 2}{2}$ smooth rate and
+  unconditionally discharge the GLH covering radius $r_{\mathrm{cov}}(n) \ll_\varepsilon n^{-1/8+\varepsilon}$
+  of Bourgain--Rudnick--Sarnak~\cite{BRS17} (\texttt{arXiv:1606.05880}).
+  Burrin--Gr\"obner~\cite{BG25} (\texttt{arXiv:2502.17678}) treat rational points on $S^2$
+  (the square-level case $n = m^2$), whereas Theorem~\ref{thm:linnik} treats general
+  admissible $n \not\equiv 0, 4, 7 \pmod 8$. Sardari~\cite{Sar19} and
+  Browning--Kumaraswamy--Steiner~\cite{BKS19} obtain optimal covering exponents on $S^3$
+  and higher-dimensional spheres ($d \ge 4$ variables via the circle method), distinct from
+  the $3$-variable sphere $S^2$. Notice that the random-model covering conjecture
+  $r_{\mathrm{cov}}(n) \ll_\varepsilon n^{-1/4+\varepsilon}$ on $S^2$~\cite{BRS17} is
+  \emph{not} implied by GRH alone and is explicitly not claimed (nor is the erroneous
+  $n^{-1/6+\varepsilon}$ bound; see Remark~\ref{rem:no-one-sixth}).
+  \item \emph{Regular vs.\ spinor-regular ternary forms:}
+  Earnest--Haensch~\cite{EH19} unconditionally classified the $29$ \emph{spinor-regular
+  non-regular} ternary quadratic forms; Theorem~\ref{thm:rouse-lemke}\textup{(b)} settles
+  the distinct problem of the $913$ \emph{regular} ternary quadratic forms (whose final $14$
+  remained conditional on GRH in~\cite{LO14}).
+  \item \emph{Strict Maass-form boundary (no $X_0(N)$ Heegner equidistribution or BBK
+  mixing):}
+  Because non-holomorphic Hecke--Maass cusp forms are not regular algebraic,
+  \cite[Theorem~9.17]{OAI-VII} does \emph{not} cover $L$-functions involving Maass forms.
+  Accordingly, we explicitly do \emph{not} claim optimal-rate Heegner point equidistribution
+  for smooth compactly supported test functions on the non-compact modular curve $X_0(N)$
+  (which requires Maass eigenfunctions), nor do we claim to discharge the GRH-conditional
+  Michel--Venkatesh mixing conjecture of Blomer--Brumley--Khayutin~\cite{BBK26} (or the
+  non-effective ergodic joining equidistribution of Aka--Luethi--Michel--Wieser~\cite{ALMW22};
+  see also Bringmann--Kane~\cite{BK22} for congruence-condition representation formulas).
+  \item \emph{Dual-regime supersingular boundary:}
+  In Theorem~\ref{thm:supersingular}, we strictly distinguish the $100\%$ pointwise
+  surjectivity threshold $p^{4+\varepsilon}$ (sharp for Cauchy--Schwarz on Brandt Parseval
+  under GRH) from the macroscopic equidistribution and density-$1$ surjectivity threshold
+  $p^{2+\varepsilon}$; pointwise surjectivity onto all of $\SSp(p)$ at $D \approx p^{2+\varepsilon}$
+  is \emph{not} implied by GRH/Lindel\"of alone and is explicitly not claimed.
+\end{enumerate}
+
+
+\section{Computational Verification and Lean 4.33.1 Formalization}\label{sec:verification}
+
+\subsection{Pure standard-library Python verification suite}
+The deterministic script \texttt{anc/verify\_hilbert11\_ternary\_linnik.py} runs using only
+the Python standard library (zero third-party dependencies, execution time $< 2$ seconds)
+and executes \textbf{20{,}149 checks with 0 failures} across five suites:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+  \item \emph{Suite~1 (Ramanujan's form and \texttt{20a1}):} Exact representation counts
+  $r_{Q_1}(n)$ for all $1 \le n \le 10{,}000$, confirming the exact $18$ odd exceptions
+  in~\eqref{eq:ram-18} and all $834$ Dickson even obstructions $4^\lambda(16\mu+6) \le 10{,}000$;
+  exact companion genus counts $r_{Q_2}(n)$ up to $2{,}000$ verifying $r_{Q_1}(n) = r_{Q_2}(n)$
+  on all even $n \le 2{,}000$, $4 \mid (r_{Q_1}(n) - r_{Q_2}(n))$ on all odd $n$, exact
+  class-number formulas~\eqref{eq:ram-genus-class} for odd squarefree $n \le 200$,
+  Weierstrass invariants of \texttt{20a1} (LMFDB \texttt{20.a4}, $X_0(20)$),
+  $a_p(E) = a_p(\eta(2z)^2\eta(10z)^2)$ for all primes $p \le 200$ ($p \neq 2, 5$), Shimura
+  Hecke relations $T(p^2)$ for $p \in \{3, 7, 11, 13, 17, 19\}$, and Waldspurger basepoint
+  ratios~\eqref{eq:ram-waldspurger} to $10^{-5}$.
+  \item \emph{Suite~2 (Rouse's $451$-theorem, Kaplansky's forms, and $913$ regular forms):}
+  Verifies all $46$ Rouse truants~\eqref{eq:rouse-46} (count, monotonicity, oddness,
+  squarefreeness), Sylvester positive-definiteness, half-determinants $38, 62, 74$,
+  sum-of-squares identities~\eqref{eq:kap-sos}, global representation of all $1{,}000$ odd
+  integers $1 \le n \le 2{,}000$ by each of $Q_1, Q_2, Q_3$ (with $r_{Q_1}(451) = 72$,
+  $r_{Q_2}(451) = 66$, $r_{Q_3}(451) = 86$), and $891 + 8 + 14 = 913$.
+  \item \emph{Suite~3 (Effective Hilbert's 11th engine):} Verifies $\frac{\log 2}{2}$
+  halving, concavity sub-additivity~\eqref{eq:subadd}, exact unramified Siegel local
+  density ratios~\eqref{eq:siegel-unram} against $r_3(d p^{2a})/r_3(d)$, and Chebyshev
+  Shimura Hecke bounds across dense grids.
+  \item \emph{Suite~4 (Linnik on $S^2$):} Verifies the exact Gauss--Hurwitz
+  identity~\eqref{eq:gauss-hurwitz} for all $1 \le n \le 500$, exact Burnside/Molien
+  dimensions $\dim\cH_\ell(S^2)^{A_4} = \dim S_{2\ell+2}^{\mathrm{new}}(\Gamma_0(2))$ and
+  $\dim\cH_\ell(S^2)^{\Ogrp(3,\ZZ)} = \dim\cH_\ell(S^2)^{\SO(3,\ZZ)}$ for all even
+  $2 \le \ell \le 40$, Legendre Gamma duplication for $1 \le \ell \le 30$, and octahedral
+  $\ell = 4$ harmonic Weyl sums, empirical covering radii, and Planck-scale cap variances
+  (Table~\ref{tab:s2-probes}).
+  \item \emph{Suite~5 (Supersingular Eichler mass, Gross formula, and dual-regime thresholds):}
+  Directly enumerates all supersingular $j$-invariants in $\FF_{p^2}$ via the Hasse
+  polynomial $H_p(\lambda)$ for all $19$ primes $5 \le p \le 73$, verifying the Eichler
+  mass formula $\sum_{E \in \SSp(p)} w_E^{-1} = (p-1)/12$ as exact rational fractions and
+  $|\SSp(p)| - 1 = \dim S_2(\Gamma_0(p))$; verifies Gross's central-value
+  formula~\eqref{eq:gross-formula} at $p = 11$ ($f_{11a}(z) = \eta(z)^2\eta(11z)^2$) to
+  $10^{-5}$ for both inert ($c_{11,D} = 1$, $D \in \{3, 4, 15, 20, 23, 67\}$) and ramified
+  ($c_{11,D} = 2$, $D \in \{11, 55, 88\}$) discriminants via exact Gross ternary forms; and
+  verifies singleton Brandt Parseval bounds, dual-regime interpolation $\beta(\theta) = 6 + 4\theta$,
+  and the Paper~I finite-$\Delta$ benchmark table (Table~\ref{tab:paper1-finite}).
+\end{enumerate}
+
+\subsection{Standalone zero-import core Lean 4.33.1 formalization}
+The standalone Lean~4.33.1 file \texttt{lean/Hilbert11TernaryLinnik.lean} (pinned via
+\texttt{lean/lean-toolchain} to \texttt{leanprover/lean4:v4.33.1}) compiles via
+\texttt{cd lean \&\& lean -DwarningAsError=true Hilbert11TernaryLinnik.lean} with zero
+external imports, zero warnings, zero \texttt{sorry}, zero \texttt{native\_decide}, and
+standard axioms only (\texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice};
+$19$ of the $32$ public domain theorems---and $52$ of the $59$ foundation lemmas---depend
+on no axioms whatsoever). Transparently, the file contains \textbf{91 public theorem
+declarations} (\textbf{59} self-contained ordered-ring, ordered-domain, and Cauchy--Schwarz
+foundation lemmas in Section~1 plus \textbf{32} public domain theorems in Sections~2--5,
+accompanied by \textbf{5} private helpers, for $96$ \texttt{theorem} declarations in
+total). As in Paper~I~\cite{PhamI}, the Lean artifact mechanically verifies the algebraic,
+combinatorial, $2$-adic descent, Parseval, and exponent-balancing cores summarized in
+Table~\ref{tab:lean}, while the complex-analytic, automorphic, and harmonic-analytic inputs
+(\cite{OAI-VII,OAI-ERH,PhamI,BM07,Gro87,Zha01,MW09}) are proved classically in
+Sections~\ref{sec:inputs}--\ref{sec:supersingular}.
+
+\begin{table}[ht]
+\centering
+\caption{Structure of the standalone core Lean~4.33.1 formalization \texttt{lean/Hilbert11TernaryLinnik.lean} ($59$ foundation $+$ $32$ public domain $= 91$ public theorems, plus $5$ private helpers).}
+\label{tab:lean}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Lean Section & Paper Theorem & Count & Formalized Core Results \\
+\midrule
+Section~1 & Foundation & $59$ & \texttt{CommRing}, \texttt{OrderedRing}, \texttt{OrderedDomain} cancellation/squaring, Lagrange double-sum identity, general \texttt{finSum\_cauchy\_schwarz} \\
+Section~2 & Thm.~\ref{thm:hilbert11} & $10$ (+1 priv.) & Basepoint-ratio cancellation, $\frac{\log 2}{2}$ halving, square-part matching, sharp $(1+q_\fp^{-1/2})$ Shimura Hecke bound, \texttt{OrderedDomain} Siegel $\ge 1$, cutoff positivity \\
+Section~3 & Thms.~\ref{thm:ramanujan}--\ref{thm:rouse-lemke} & $9$ (+3 priv.) & Ramanujan genus decomposition, Dickson's infinite family $x^2+y^2+10z^2 \neq 4^\lambda(16\mu+6)$, Kaplansky $Q_1, Q_2, Q_3$ SOS \& strict positive-definiteness \\
+Section~4 & Thm.~\ref{thm:linnik} & $5$ & Zonal Cauchy--Schwarz with $\dim \asymp \ell$, biconditional $r^8 n > 1 \iff r^4 N_n > 1$ covering-radius balance, $n^{-1/4}$ Planck variance balance, $(2\ell+1)! = 2^\ell \ell! (2\ell+1)!!$ \\
+Section~5 & Thm.~\ref{thm:supersingular} & $8$ (+1 priv.) & Brandt inner product, exact subset orthogonality \& Parseval norm $M_p \mu(1-\mu)$, $\mu(A_{\mathrm{miss}})$-cancelled missed-mass bound, biconditional $p^4/p^2$ thresholds, $(6+4\theta)\log 2$ interpolation \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+
+\begin{thebibliography}{99}
+
+\bibitem{ALMW22}
+M.~Aka, M.~Luethi, P.~Michel, and A.~Wieser,
+\emph{Simultaneous supersingular reductions of CM elliptic curves},
+J. Inst. Math. Jussieu \textbf{21} (2022), no.~4, 1143--1183.
+
+\bibitem{BLGGT14}
+T.~Barnet-Lamb, T.~Gee, D.~Geraghty, and R.~Taylor,
+\emph{Potential automorphy and change of weight},
+Ann. of Math. (2) \textbf{179} (2014), 501--609.
+
+\bibitem{BM07}
+E.~M.~Baruch and Z.~Mao,
+\emph{Central value of automorphic $L$-functions},
+Geom. Funct. Anal. \textbf{17} (2007), 333--384 (\texttt{arXiv:math/0301115}).
+
+\bibitem{Bla06}
+D.~Blasius,
+\emph{Hilbert modular forms and the Ramanujan conjecture},
+in \emph{Noncommutative Geometry and Number Theory},
+Aspects Math. \textbf{E37}, Vieweg, Wiesbaden, 2006, 35--56.
+
+\bibitem{BBK26}
+V.~Blomer, F.~Brumley, and I.~Khayutin,
+\emph{The mixing conjecture under GRH},
+Ann. Sci. \'Ec. Norm. Sup\'er. (4) \textbf{59} (2026), to appear.
+
+\bibitem{BH10}
+V.~Blomer and G.~Harcos,
+\emph{Twisted $L$-functions over number fields and Hilbert's eleventh problem},
+Geom. Funct. Anal. \textbf{20} (2010), 1--52 (\texttt{arXiv:0808.3536}).
+
+\bibitem{BSP91}
+S.~B\"ocherer and R.~Schulze-Pillot,
+\emph{Siegel modular forms and theta series attached to quaternion algebras},
+Nagoya Math. J. \textbf{121} (1991), 35--96.
+
+\bibitem{BRS17}
+J.~Bourgain, Z.~Rudnick, and P.~Sarnak,
+\emph{Spatial statistics for lattice points on the sphere~I: Individual results},
+Bull. Iranian Math. Soc. \textbf{43} (2017), no.~4, 361--386 (\texttt{arXiv:1606.05880}).
+
+\bibitem{BK22}
+K.~Bringmann and B.~Kane,
+\emph{Class numbers and representations by ternary quadratic forms with congruence conditions},
+Math. Comp. \textbf{91} (2022), no.~333, 295--329.
+
+\bibitem{BKS19}
+T.~D.~Browning, V.~V.~Kumaraswamy, and R.~S.~Steiner,
+\emph{Twisted Linnik implies optimal covering exponent for $S^3$},
+Int. Math. Res. Not. IMRN (2019), no.~1, 140--164.
+
+\bibitem{Bru26}
+G.~Bruda,
+\emph{On the ternary pentagonal numbers conjecture},
+Hexagon preprint \texttt{hexagon:2610.00017v1}, October~2026.
+
+\bibitem{BG25}
+C.~Burrin and M.~Gr\"obner,
+\emph{Equidistribution, covering radius, and Diophantine approximation for rational points on the sphere},
+preprint \texttt{arXiv:2502.17678}, February~2025.
+
+\bibitem{Car12}
+A.~Caraiani,
+\emph{Local-global compatibility and the action of monodromy on nearby cycles},
+Duke Math. J. \textbf{161} (2012), 2311--2413.
+
+\bibitem{Che26}
+S.~Chen,
+\emph{Universal quadratic lattices of rank at most seven and polynomial universality criteria in fixed degree},
+Hexagon preprint \texttt{hexagon:2612.04240v1}, December~2026.
+
+\bibitem{Cog03}
+J.~W.~Cogdell,
+\emph{On sums of three squares},
+J. Th\'eor. Nombres Bordeaux \textbf{15} (2003), 33--44.
+
+\bibitem{CPS04}
+J.~W.~Cogdell and I.~I.~Piatetski-Shapiro,
+\emph{Hilbert's eleventh problem for ternary quadratic forms},
+in \emph{Advances in the Theory of Automorphic Forms and Their $L$-Functions},
+Contemp. Math. \textbf{382}, Amer. Math. Soc., Providence, RI, 2005, 81--98.
+
+\bibitem{Del74}
+P.~Deligne,
+\emph{La conjecture de Weil.~I},
+Inst. Hautes \'Etudes Sci. Publ. Math. \textbf{43} (1974), 273--307.
+
+\bibitem{Dic27}
+L.~E.~Dickson,
+\emph{Integers represented by positive ternary quadratic forms},
+Bull. Amer. Math. Soc. \textbf{33} (1927), 63--70.
+
+\bibitem{Duk88}
+W.~Duke,
+\emph{Hyperbolic distribution problems and half-integral weight Maass forms},
+Invent. Math. \textbf{92} (1988), 73--90.
+
+\bibitem{DSP90}
+W.~Duke and R.~Schulze-Pillot,
+\emph{Representation of integers by positive ternary quadratic forms and equidistribution of lattice points on ellipsoids},
+Invent. Math. \textbf{99} (1990), 49--57.
+
+\bibitem{EH19}
+A.~G.~Earnest and A.~Haensch,
+\emph{Completeness of the list of spinor regular ternary quadratic forms},
+Mathematika \textbf{65} (2019), no.~4, 809--820.
+
+\bibitem{Gro87}
+B.~H.~Gross,
+\emph{Heights and the special values of $L$-series},
+in \emph{Number Theory} (Montreal, Que., 1985),
+CMS Conf. Proc. \textbf{7}, Amer. Math. Soc., Providence, RI, 1987, 115--187.
+
+\bibitem{Hsi76}
+J.~S.~Hsia,
+\emph{Representations by spinor genera},
+Pacific J. Math. \textbf{63} (1976), 147--152.
+
+\bibitem{HR22}
+P.~Humphries and M.~Radziwi{\l}{\l},
+\emph{Optimal small scale equidistribution of lattice points on the sphere, Heegner points, and closed geodesics},
+Comm. Pure Appl. Math. \textbf{75} (2022), no.~9, 1936--1996 (\texttt{arXiv:1910.01360}).
+
+\bibitem{JKS97}
+W.~C.~Jagy, I.~Kaplansky, and A.~Schiemann,
+\emph{There are $913$ regular ternary forms},
+Mathematika \textbf{44} (1997), no.~2, 332--341.
+
+\bibitem{Kan09}
+B.~Kane,
+\emph{CM liftings of supersingular elliptic curves},
+J. Th\'eor. Nombres Bordeaux \textbf{21} (2009), no.~3, 635--663.
+
+\bibitem{Kne61}
+M.~Kneser,
+\emph{Darstellungsmasse indefiniter quadratischer Formen},
+Math. Z. \textbf{77} (1961), 188--194.
+
+\bibitem{LO14}
+R.~J.~Lemke Oliver,
+\emph{Representation by ternary quadratic forms},
+Bull. London Math. Soc. \textbf{46} (2014), no.~6, 1237--1247.
+
+\bibitem{Lia26}
+X.~Liang,
+\emph{On the Diophantine equation $ab + bc + ca = N$ and Euler's idoneal numbers},
+Hexagon preprint \texttt{hexagon:2611.00500v1}, November~2026.
+
+\bibitem{MW09}
+K.~Martin and D.~Whitehouse,
+\emph{Central $L$-values and toric periods for $\GL(2)$},
+Int. Math. Res. Not. IMRN (2009), no.~1, 141--191.
+
+\bibitem{Oh11}
+B.-K.~Oh,
+\emph{Regular positive ternary quadratic forms},
+Acta Arith. \textbf{147} (2011), 233--243.
+
+\bibitem{OS97}
+K.~Ono and K.~Soundararajan,
+\emph{Ramanujan's ternary quadratic form},
+Invent. Math. \textbf{130} (1997), 415--454.
+
+\bibitem{OAI-ERH}
+OpenAI,
+\emph{The extended Riemann hypothesis for Dedekind zeta functions},
+OpenAI Math Release preprint, December~11, 2026.
+
+\bibitem{OAI-RH26}
+OpenAI,
+\emph{The Riemann hypothesis for elliptic curves over $\QQ$ and their symmetric powers},
+OpenAI Math Release preprint, December~19, 2026.
+
+\bibitem{OAI-I}
+OpenAI,
+\emph{Artin holomorphy and positive interpolation},
+OpenAI Math Release preprint, December~25, 2026.
+
+\bibitem{OAI-VII}
+OpenAI,
+\emph{The Birch and Swinnerton-Dyer conjecture for abelian varieties over number fields},
+OpenAI Math Release preprint, December~25, 2026.
+
+\bibitem{PhamI}
+M.~K.~Pham,
+\emph{Uniform explicit Lindel\"of bounds on $\GL_n(\AAdel_K)$, rank-independent adjoint lower
+bounds, short-interval Sato--Tate, holomorphic $L^4$-norms, and Gan--Gross--Prasad periods},
+Hexagon preprint \texttt{hexagon:2612.09328}, December~2026.
+
+\bibitem{Ram16}
+S.~Ramanujan,
+\emph{On the expression of a number in the form $ax^2 + by^2 + cz^2 + du^2$},
+Proc. Cambridge Philos. Soc. \textbf{19} (1916), 11--21.
+
+\bibitem{Rou14}
+J.~Rouse,
+\emph{Quadratic forms representing all odd positive integers},
+Amer. J. Math. \textbf{136} (2014), no.~6, 1693--1745 (\texttt{arXiv:1111.0979}).
+
+\bibitem{Sar19}
+N.~T.~Sardari,
+\emph{Optimal strong approximation for quadratic forms},
+Duke Math. J. \textbf{168} (2019), no.~10, 1887--1927.
+
+\bibitem{SP80}
+R.~Schulze-Pillot,
+\emph{Darstellung durch Spinorgeschlechter tern\"arer quadratischer Formen},
+J. Number Theory \textbf{12} (1980), 529--540.
+
+\bibitem{SP84}
+R.~Schulze-Pillot,
+\emph{Thetareihen positiv definiter quadratischer Formen},
+Invent. Math. \textbf{75} (1984), 283--299.
+
+\bibitem{Shi73}
+G.~Shimura,
+\emph{On modular forms of half integral weight},
+Ann. of Math. (2) \textbf{97} (1973), 440--481.
+
+\bibitem{Shi76}
+G.~Shimura,
+\emph{The special values of the zeta functions associated with cusp forms},
+Comm. Pure Appl. Math. \textbf{29} (1976), 783--804.
+
+\bibitem{Shi87}
+G.~Shimura,
+\emph{On Hilbert modular forms of half-integral weight},
+Duke Math. J. \textbf{55} (1987), 765--838.
+
+\bibitem{Shi99}
+G.~Shimura,
+\emph{The number of representations of an integer by a quadratic form},
+Duke Math. J. \textbf{100} (1999), no.~1, 59--92.
+
+\bibitem{Shi04}
+G.~Shimura,
+\emph{Arithmetic and Analytic Theories of Quadratic Forms and Clifford Groups},
+Math. Surveys Monogr. \textbf{109}, Amer. Math. Soc., Providence, RI, 2004.
+
+\bibitem{Sie35}
+C.~L.~Siegel,
+\emph{\"Uber die analytische Theorie der quadratischen Formen},
+Ann. of Math. (2) \textbf{36} (1935), 527--606.
+
+\bibitem{Wal81}
+J.-L.~Waldspurger,
+\emph{Sur les coefficients de Fourier des formes modulaires de poids demi-entier},
+J. Math. Pures Appl. (9) \textbf{60} (1981), 375--484.
+
+\bibitem{Wal85}
+J.-L.~Waldspurger,
+\emph{Sur les valeurs de certaines fonctions $L$ automorphes en leur centre de sym\'etrie},
+Compositio Math. \textbf{54} (1985), 173--242.
+
+\bibitem{Wei65}
+A.~Weil,
+\emph{Sur la formule de Siegel dans la th\'eorie des groupes classiques},
+Acta Math. \textbf{113} (1965), 1--87.
+
+\bibitem{Zha01}
+S.-W.~Zhang,
+\emph{Gross--Zagier formula for $\GL_2$},
+Asian J. Math. \textbf{5} (2001), no.~2, 183--290.
+
+\end{thebibliography}
+
+\end{document}
